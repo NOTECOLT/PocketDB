@@ -1,17 +1,20 @@
 from fastapi import APIRouter
+import sqlite3
 
 router = APIRouter(prefix="/cards")
 
-cards_db = [
-    {"id": 0, "set": 0, "name": "Bulbasaur"},
-    {"id": 1, "set": 0, "name": "Ivysaur"}
-    ]
+pocketdb_file = r"C:\\Users\\d27th\\Documents\\Web Dev\\PocketDB\\database\\pocketdb.db"
 
 @router.get("/")
 def get_cards():
-    return cards_db
+    connection = sqlite3.connect(pocketdb_file)
+    cursor = connection.cursor()
+    cards = cursor.execute("SELECT * FROM cards")
+    return cards.fetchall()
 
 @router.get("/{card_id}")
 def get_card(card_id: int):
-    cards = [card for card in cards_db if card["id"] == int(card_id)]
-    return cards
+    connection = sqlite3.connect(pocketdb_file)
+    cursor = connection.cursor()
+    cards = cursor.execute("SELECT * FROM cards WHERE id =" + str(card_id))
+    return cards.fetchall()
