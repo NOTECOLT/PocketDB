@@ -1,4 +1,4 @@
-from app.repositories.card_repository import select_all_cards, select_card, select_cards_from_set
+from app.repositories.cards_repository import select_all_cards, select_card, select_cards_from_set
 
 def get_cards() -> list:
     """
