@@ -4,11 +4,19 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PocketDB</title>
-        <link rel="stylesheet" href="styles/global.css" />
+        <link rel="stylesheet" href="./styles/global.css">
     </head>
     <body>
-        Test pocketdb
+        <h1>pocketdb.</h1>
+        <p>because the existing tcg pocket databases were bleh</p>
 
+        <div id="vue-app">
+            <div id="main-grid" class="display-grid">
+                <img class="grid-card" v-for="card in cards" :key="card.card_id" :src="card.img_url">
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
         <script type="module" src="src/index.js"></script>
     </body>

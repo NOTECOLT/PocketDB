@@ -1,0 +1,49 @@
+@font-face {
+    font-family: 'OPTIFuturaDemiBold';
+    src: url('../assets/fonts/OPTIFuturaDemiBold.otf');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../assets/fonts/Monsterrat/Montserrat-Regular.ttf');
+    font-weight: normal;
+}
+
+body {
+    padding: 5px;
+    font-family: 'Montserrat';
+}
+
+.display-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.grid-card {
+    width: 100%;
+    height: auto;
+}
+
+h1 {
+    font-family: 'OPTIFuturaDemiBold';
+}
+
+/* Tablet Width */
+@media (min-width: 768px) {
+    .display-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+    }   
+}
+
+/* Desktop Width */
+@media (min-width: 1024px) {
+    .display-grid {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 10px;
+    }   
+}
