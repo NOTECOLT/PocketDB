@@ -3,6 +3,9 @@ from app.repositories.cards_repository import select_all_cards, select_card, sel
 from app.models.card import Card
 
 def card_row_to_card(row: sqlite3.Row) -> Card:
+    """
+    Converts sqlite3.Row to a Card Object. This makes it easier to 
+    """
     card = Card(name=row["name"], set_id=row["set_id"], card_id=row["id"],
                 card_type=row["type"], stage=row["stage"], artist=row["artist"],
                 weakness=row["weakness"], description=row["description"], rarity=row["rarity"],

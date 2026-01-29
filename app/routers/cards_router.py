@@ -4,7 +4,7 @@ import json
 
 router = APIRouter(prefix="/cards")
 
-@router.get("/")
+@router.get("")
 def get_cards() -> list:
     """
     Retrieves a list of card objects
