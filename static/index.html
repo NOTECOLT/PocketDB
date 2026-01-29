@@ -7,12 +7,17 @@
         <link rel="stylesheet" href="./styles/global.css">
     </head>
     <body>
-        <h1>pocketdb.</h1>
-        <p>because the existing tcg pocket databases were bleh</p>
-
         <div id="vue-app">
+            <h1>pocketdb.</h1>
+            <p>fine, i'll do it myself</p>
+
+            <form>
+                <label for="filter-cards-bar">Filter Cards:</label>
+                <input type="search" id="filter-cards-bar" name="filter-cards" placeholder="Filter Cards" v-model="filterCardsTerm"/>
+            </form>
+
             <div id="main-grid" class="display-grid">
-                <img class="grid-card" v-for="card in cards" :key="card.card_id" :src="card.img_url">
+                <img class="grid-card" v-for="card in filterCards" :key="card.card_id" :src="card.img_url">
             </div>
         </div>
         

@@ -1,12 +1,22 @@
 new Vue({
     el: '#vue-app',
     data: {
-        cards: null
+        cards: [],
+        filterCardsTerm: ''
     },
     mounted() {
         axios.get('/cards').then(response => {
             this.cards = response.data;
-            console.log(this.cards);
         });
+    },
+    computed: {
+        filterCards() {
+            const regex = new RegExp(this.filterCardsTerm, 'i');
+            const filteredCards = this.cards.filter(card => {
+                return regex.test(card.name);
+            })
+
+            return filteredCards;
+        }
     }
 });

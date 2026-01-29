@@ -17,26 +17,26 @@ def get_cards() -> list:
 
     return cards_json
 
-@router.get("/{set_id}")
-def get_cards_from_set(set_id: int) -> list:
-    """
-    Retrieves all card objects from a set
-    """
-    print("[CONTROLLER] Request Received: GET Cards in set " + str(set_id))
-    cards = cards_service.get_cards_from_set(set_id)
-    cards_json = []
-    for card in cards:
-        cards_json.append(card.__dict__)
+# @router.get("/{set_id}")
+# def get_cards_from_set(set_id: int) -> list:
+#     """
+#     Retrieves all card objects from a set
+#     """
+#     print("[CONTROLLER] Request Received: GET Cards in set " + str(set_id))
+#     cards = cards_service.get_cards_from_set(set_id)
+#     cards_json = []
+#     for card in cards:
+#         cards_json.append(card.__dict__)
 
-    return cards_json
+#     return cards_json
 
-@router.get("/{set_id}/{card_id}")
-def get_card(set_id: int, card_id: int) -> list:
+@router.get("/{card_id}")
+def get_card(card_id: int) -> list:
     """
     Retrieves one card object
     """
-    print("[CONTROLLER] Request Received GET Card (" + str(set_id) + ", " + str(card_id) + ")")
-    cards = cards_service.get_card(set_id, card_id)
+    print("[CONTROLLER] Request Received GET Card (" + str(card_id) + ")")
+    cards = cards_service.get_card(card_id)
     cards_json = []
     for card in cards:
         cards_json.append(card.__dict__)
