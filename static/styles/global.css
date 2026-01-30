@@ -25,6 +25,7 @@ body {
 .grid-card {
     width: 100%;
     height: auto;
+    box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
 }
 
 h1 {
