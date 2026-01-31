@@ -1,5 +1,3 @@
-console.log('test');
-
 new Vue({
     el: '#vue-app',
     data: {
@@ -10,6 +8,11 @@ new Vue({
         axios.get('/cards').then(response => {
             this.cards = response.data;
         });
+    },
+    methods: {
+        onCardClick(set_id, set_number) {
+            window.location.href = `/card.html?set_id=${set_id}&set_number=${set_number}`;
+        }
     },
     computed: {
         filterCards() {

@@ -31,11 +31,18 @@ def select_all_card_thumbnails() -> list[sqlite3.Row]:
 #     connection.close()
 #     return ret
 
-def select_card(card_id: int) -> list[sqlite3.Row]:
+def select_card(set_id: int, set_number: int) -> list[sqlite3.Row]:
     connection = sqlite3.connect(DATABASE_URL)
     connection.row_factory = sqlite3.Row
     with closing(connection.cursor()) as cursor:
-        cards = cursor.execute("SELECT * FROM cards as c WHERE c.id = ?", [card_id])
+        cards = cursor.execute( "SELECT * " \
+                                "FROM " \
+                                    "cards c, " \
+                                    "card_sets cs " \
+                                "WHERE " \
+                                    "cs.set_id = ?" \
+                                "AND cs.set_number = ?" \
+                                "AND c.id = cs.card_id", [set_id, set_number])
         ret = cards.fetchall()
     connection.close()
     return ret

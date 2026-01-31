@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PocketDB</title>
+        <link rel="stylesheet" href="./styles/global.css">
+    </head>
+    <body>
+        <header>
+            <h1>pocketdb.</h1>
+            <p>fine, i'll do it myself</p>
+        </header>
+
+        <div id="vue-app">
+            <div v-if="card">
+                <div>
+                    <img :src="card.img_url">
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <script type="module" src="src/card.js"></script>
+    </body>
+</html>

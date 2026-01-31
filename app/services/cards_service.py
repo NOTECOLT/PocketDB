@@ -28,22 +28,12 @@ def get_card_thumbnails() -> list[Card]:
     card_rows = cards_repo.select_all_card_thumbnails()
     cards = map(row_to_card_thumbnail, card_rows)
     return cards
-    
-    
 
-# def get_cards_from_set(set_id) -> list:
-#     """
-#     Retrieves a list of cards with a given set from repository and returns card objects
-#     """
-#     card_rows = select_cards_from_set(set_id)
-#     cards = map(row_to_card, card_rows)
-#     return cards
-
-# def get_card(card_id: int) -> list:
-#     """
-#     Retrieves one card from repository and returns card object
-#     """
+def get_card(set_id: int, set_number: int) -> list:
+    """
+    Retrieves one card from repository and returns card object
+    """
     
-#     card_rows = select_card(card_id)
-#     cards = map(row_to_card, card_rows)
-#     return cards
+    card_rows = cards_repo.select_card(set_id, set_number)
+    cards = map(row_to_card, card_rows)
+    return cards

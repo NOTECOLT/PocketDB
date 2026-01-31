@@ -29,15 +29,15 @@ def get_all_thumbnails() -> list:
 
 #     return cards_json
 
-# @router.get("/{card_id}")
-# def get_card(card_id: int) -> list:
-#     """
-#     Retrieves one card object
-#     """
-#     print("[CONTROLLER] Request Received GET Card (" + str(card_id) + ")")
-#     cards = cards_service.get_card(card_id)
-#     cards_json = []
-#     for card in cards:
-#         cards_json.append(card.__dict__)
+@router.get("/{set_id}/{set_number}")
+def get_card(set_id: int, set_number: int) -> list:
+    """
+    Retrieves one card object
+    """
+    print("[CONTROLLER] Request Received GET Card (" + str(set_id) + "#" + str(set_number) + ")")
+    cards = cards_service.get_card(set_id, set_number)
+    cards_json = []
+    for card in cards:
+        cards_json.append(card.__dict__)
 
-#     return cards_json
+    return cards_json
