@@ -1,6 +1,5 @@
 from fastapi import APIRouter
 import app.services.cards_service as cards_service
-from fastapi.responses import FileResponse
 
 router = APIRouter(prefix="/cards")
 
@@ -16,7 +15,6 @@ def get_all_thumbnails() -> list:
         cards_json.append(card.__dict__)
 
     return cards_json
-    return FileResponse("private/index.html")
 
 # @router.get("/{set_id}")
 # def get_cards_from_set(set_id: int) -> list:

@@ -1,3 +1,5 @@
+console.log('test');
+
 new Vue({
     el: '#vue-app',
     data: {
