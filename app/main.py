@@ -7,7 +7,7 @@ async def lifespan(app: FastAPI):
 
     # Add Routers
     app.include_router(cards_router)
-    app.mount("", StaticFiles(directory="static"), name="static")
+    # app.mount("", StaticFiles(directory="static"), name="static")
     print("Initialized routers.")
 
     yield
