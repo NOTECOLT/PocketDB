@@ -1,0 +1,26 @@
+.main-img-container {
+    text-align: center;
+    height: auto;;
+}
+
+.main-img-title {
+    text-align: center;
+}
+
+.main-img {
+    width: 50vw;
+}
+
+/* Tablet & Desktop Width */
+@media (min-width: 768px) {
+
+    .main-img-title {
+        text-align: left;
+        width: max-content;
+    }
+
+    .main-img {
+        width: 20vw;
+        float: left;
+    }
+}

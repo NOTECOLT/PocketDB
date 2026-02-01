@@ -1,11 +1,18 @@
 from app.config import IMAGES_URL
+from app.models.ability import Ability
+from app.models.attack import Attack
 
 class Card:
-    def __init__(self, name: str, card_id: int, card_type: int, stage: int, 
-                 pokemon_id: int, artist: int, weakness: int, retreat_cost: int, 
+    def __init__(self, name: str, card_id: int, set_id: int, set_number: int, set_code: str, set_name: str,
+                 card_type: str, stage: int, 
+                 pokemon_id: int, artist: str, weakness: str, retreat_cost: int, 
                  description: str, rarity: int, img_url: str):
         self.name = name
         self.card_id = card_id
+        self.set_id = set_id
+        self.set_number = set_number
+        self.set_code = set_code
+        self.set_name = set_name
         self.card_type = card_type
         self.stage = stage
         self.pokemon_id =pokemon_id
@@ -14,4 +21,22 @@ class Card:
         self.retreat_cost = retreat_cost
         self.description = description
         self.rarity = rarity
+        self.attacks = []
+        self.abilities = []
         self.img_url = IMAGES_URL + str(img_url)
+
+    def get_json(self):
+        """
+        Generates a usable json object (dictionary from a card)
+        """
+        card_json = self.__dict__
+        card_json["attacks"] = [attack.__dict__ for attack in self.attacks]
+        card_json["abilities"] = [ability.__dict__ for ability in self.abilities]
+
+        return card_json
+    
+    def set_attacks(self, attacks: list[Attack]):
+        self.attacks = attacks
+    
+    def set_abilities(self, abilities: list[Ability]):
+        self.abilities = abilities

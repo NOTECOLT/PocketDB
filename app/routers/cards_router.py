@@ -38,6 +38,6 @@ def get_card(set_id: int, set_number: int) -> list:
     cards = cards_service.get_card(set_id, set_number)
     cards_json = []
     for card in cards:
-        cards_json.append(card.__dict__)
+        cards_json.append(card.get_json())
 
     return cards_json

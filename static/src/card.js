@@ -15,7 +15,7 @@ new Vue({
 
         axios.get(`/cards/${setId}/${setNumber}`).then(response => {
             this.card = response.data[0];
-            console.log(this.card.img_url);
+            console.log(this.card);
             this.isLoading = true;
         });
     },
