@@ -10,6 +10,22 @@
     font-weight: normal;
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Starts slightly below its final position */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Ends in its final position */
+  }
+}
+
+[v-cloak] {
+  display: none;
+}
+
+
 body {
     padding: 5px;
     font-family: 'Montserrat';
@@ -26,6 +42,11 @@ body {
     width: 100%;
     height: auto;
     box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
 }
 
 .grid-card:hover {

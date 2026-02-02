@@ -1,26 +1,51 @@
-.main-img-container {
-    text-align: center;
-    height: auto;;
+.card-container {
+    display: grid;
+    grid-template-columns: 1fr;
 }
 
-.main-img-title {
+.image-container {
     text-align: center;
 }
 
-.main-img {
-    width: 50vw;
+.card-name {
+    margin: 0 0 10px 0;
+}
+
+.card-attack {
+    padding: 5px;
+}
+
+.info-box {
+    padding: 5px;
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.card-image {
+    width: 85vw;
+    box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.info-box p {
+    margin: 0;
 }
 
 /* Tablet & Desktop Width */
 @media (min-width: 768px) {
-
-    .main-img-title {
-        text-align: left;
-        width: max-content;
+    .card-container {
+        display: grid;
+        grid-template-columns: 0.5fr 1fr;
     }
 
-    .main-img {
+    .card-image {
         width: 20vw;
-        float: left;
     }
 }

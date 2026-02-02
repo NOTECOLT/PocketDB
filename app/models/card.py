@@ -4,7 +4,7 @@ from app.models.attack import Attack
 
 class Card:
     def __init__(self, name: str, card_id: int, set_id: int, set_number: int, set_code: str, set_name: str,
-                 card_type: str, stage: int, 
+                 card_type: str, stage: int, hp: int,
                  pokemon_id: int, artist: str, weakness: str, retreat_cost: int, 
                  description: str, rarity: int, img_url: str):
         self.name = name
@@ -13,6 +13,7 @@ class Card:
         self.set_number = set_number
         self.set_code = set_code
         self.set_name = set_name
+        self.hp = hp
         self.card_type = card_type
         self.stage = stage
         self.pokemon_id =pokemon_id

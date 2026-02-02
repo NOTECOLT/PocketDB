@@ -1,5 +1,5 @@
 class Attack:
-    def __init__(self, name: str, cost: str, damage: int, effect: str):
+    def __init__(self, name: str, cost: str, damage: str, effect: str):
         self.name = name
         self.cost = cost
         self.damage = damage

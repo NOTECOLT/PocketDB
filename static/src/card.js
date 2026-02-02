@@ -20,6 +20,30 @@ new Vue({
         });
     },
     methods: {
+        getDisplayStage(stageInt) {
+            switch(stageInt) {
+                case 1:
+                    return "Basic";
+                case 2:
+                    return "Stage 1";
+                case 3:
+                    return "Stage 2";
+                default:
+                    return "";
+            }
+        },
+        getDisplayCardType(cardType) {
+            switch (cardType) {
+                case "Item":
+                case "Supporter":
+                case "Tool":
+                case "Stadium":
+                    return "Trainer - " + cardType;
+                default:
+                    return cardType + " Pokemon";
+            }
+
+        }
     },
     computed: {
     }

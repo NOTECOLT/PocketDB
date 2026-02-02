@@ -26,7 +26,7 @@ def row_to_card(row: sqlite3.Row) -> Card:
     Converts sqlite3.Row to a Card Object.
     """
     card = Card(name=row["name"], card_id=row["card_id"], set_id=row["set_id"], set_number=row["set_number"],
-                set_code=row["set_code"], set_name=row["set_name"],
+                set_code=row["set_code"], set_name=row["set_name"], hp=row["hp"],
                 card_type=row["type"], stage=row["stage"], artist=row["artist"],
                 weakness=row["weakness"], description=row["description"], rarity=row["rarity"],
                 retreat_cost=row["retreat_cost"], pokemon_id=row["pokemon_id"], img_url=row["img_url"])

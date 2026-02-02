@@ -13,14 +13,36 @@
             <p>fine, i'll do it myself</p>
         </header>
 
-        <div id="vue-app">
-            <div v-if="card">
-                <div class="main-img-container">
-                    <div class="main-img-title">
-                        <h1>{{ card.name }}</h1>
-                        <p>{{ card.set_code }}#{{  card.set_number }}</p>
+        <div id="vue-app" v-cloak>
+            <div class="card-container" v-if="card">
+                <div class="image-container">
+                    <img class="card-image" :src="card.img_url">
+                </div>
+                <div>
+                    <div class="info-box">
+                        <h1 class="card-name">{{ card.name }}</h1>
+                        {{ getDisplayCardType(card.card_type) }}
+                        - {{ getDisplayStage(card.stage) }} 
+                        - {{ card.hp }} HP
                     </div>
-                    <img class="main-img" :src="card.img_url">
+                    <div class="info-box">
+                        <p><b>{{ card.set_name }}</b> - {{ card.set_code }}#{{ card.set_number }} - {{ card.rarity }}</p>
+                    </div>  
+                    <div class="info-box" v-for="ability in card.abilities" :key="ability.name">
+                        <b>Ability - {{ ability.name }}</b>
+                        <p>{{ ability.effect }}</p>
+                    </div>
+                    <div class="info-box" v-for="attack in card.attacks" :key="attack.name">
+                        <p><b>{{ attack.cost }} | {{ attack.name }}<span v-if="attack.damage"> - {{ attack.damage }}</span></b></p>
+                        <p>{{ attack.effect }}</p>
+                    </div>
+                    <div class="info-box">
+                        <p>Weakness: {{ card.weakness }} +20</p>
+                        <p>Retreat Cost: {{ card.retreat_cost }}</p>
+                    </div>
+                    <div class="info-box">
+                        <p>Illustrated by {{ card.artist }}</p>
+                    </div>
                 </div>
             </div>
         </div>
