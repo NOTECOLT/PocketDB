@@ -25,6 +25,10 @@
   display: none;
 }
 
+.title-link {
+    text-decoration: none;
+    color: black;
+}
 
 body {
     padding: 5px;
