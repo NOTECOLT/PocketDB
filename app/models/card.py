@@ -5,7 +5,7 @@ from app.models.attack import Attack
 class Card:
     def __init__(self, name: str, card_id: int, set_id: int, set_number: int, set_code: str, set_name: str,
                  card_type: str, stage: int, hp: int,
-                 pokemon_id: int, artist: str, weakness: str, retreat_cost: int, 
+                 pokemon_id: str, artist: str, weakness: str, retreat_cost: int, 
                  description: str, rarity: int, img_url: str):
         self.name = name
         self.card_id = card_id
@@ -16,11 +16,22 @@ class Card:
         self.hp = hp
         self.card_type = card_type
         self.stage = stage
-        self.pokemon_id =pokemon_id
+
+        if pokemon_id == None:
+            self.pokemon_id = -1
+        else:
+            self.pokemon_id = pokemon_id
+            
         self.artist = artist
+
         self.weakness = weakness
+
         self.retreat_cost = retreat_cost
-        self.description = description
+        if description == None:
+            self.description = ""
+        else:
+            self.description = description
+
         self.rarity = rarity
         self.attacks = []
         self.abilities = []

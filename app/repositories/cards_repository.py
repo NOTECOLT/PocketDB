@@ -33,8 +33,8 @@ WHERE
 AND cs.set_number = ? 
 AND c.id = cs.card_id 
 AND cs.set_id = s.id 
-AND	c.type = t1.id 
-AND c.weakness = t2.id
+AND	IFNULL(c.type, -1) = t1.id 
+AND IFNULL(c.weakness, -1) = t2.id
 AND c.artist = a.id;
 """
 

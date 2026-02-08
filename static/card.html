@@ -19,8 +19,8 @@
                     <div class="info-box">
                         <h1 class="card-name">{{ card.name }}</h1>
                         {{ getDisplayCardType(card.card_type) }}
-                        - {{ getDisplayStage(card.stage) }} 
-                        - {{ card.hp }} HP
+                        <span v-if="card.stage">- {{ getDisplayStage(card.stage) }}</span> 
+                        <span v-if="card.hp">- {{ card.hp }} HP</span>
                     </div>
                     <div class="info-box">
                         <p><b>{{ card.set_name }}</b> - {{ card.set_code }}#{{ card.set_number }} - {{ card.rarity }}</p>
@@ -34,11 +34,14 @@
                         <p>{{ attack.effect }}</p>
                     </div>
                     <div class="info-box">
-                        <p>Weakness: {{ card.weakness }} +20</p>
-                        <p>Retreat Cost: {{ card.retreat_cost }}</p>
+                        <p v-if="card.weakness">Weakness: {{ card.weakness }} +20</p>
+                        <p v-if="card.retreat_cost">Retreat Cost: {{ card.retreat_cost }}</p>
                     </div>
                     <div class="info-box">
                         <p>Illustrated by {{ card.artist }}</p>
+                    </div>
+                    <div class="info-box">
+                        <p><i>{{ card.description }}</i></p>
                     </div>
                 </div>
             </div>

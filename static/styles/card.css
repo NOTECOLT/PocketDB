@@ -42,10 +42,10 @@
 @media (min-width: 768px) {
     .card-container {
         display: grid;
-        grid-template-columns: 0.5fr 1fr;
+        grid-template-columns: 0.45fr 1fr;
     }
 
     .card-image {
-        width: 20vw;
+        width: 85%;
     }
 }
