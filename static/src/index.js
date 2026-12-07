@@ -10,8 +10,8 @@ new Vue({
         });
     },
     methods: {
-        onPkmnClick(set_id, set_number) {
-            // window.location.href = `/card.html?set_id=${set_id}&set_number=${set_number}`;
+        onPkmnClick(id) {
+            window.location.href = `/pkmn.html?id=${id}`;
         }
     },
     computed: {

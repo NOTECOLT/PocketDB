@@ -67,6 +67,8 @@ def get_select_all_thumbs_query(cursor: sqlite3.Cursor, filter_options: dict) ->
         f.img_url
     FROM 
         forms f
+    ORDER BY
+        species_id
     """
 
     if filter_options == None:
