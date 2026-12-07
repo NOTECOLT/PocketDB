@@ -42,7 +42,7 @@ body {
     margin: 20px 0;
 }
 
-.grid-card {
+.grid-pkmn {
     width: 100%;
     height: auto;
     box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
@@ -53,7 +53,7 @@ body {
     animation-fill-mode: backwards;
 }
 
-.grid-card:hover {
+.grid-pkmn:hover {
     cursor: pointer;
 }
 

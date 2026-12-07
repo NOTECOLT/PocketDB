@@ -1,0 +1,51 @@
+.pkmn-container {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.image-container {
+    text-align: center;
+}
+
+.pkmn-name {
+    margin: 0 0 10px 0;
+}
+
+.pkmn-attack {
+    padding: 5px;
+}
+
+.info-box {
+    padding: 5px;
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.pkmn-image {
+    width: 85vw;
+    box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.info-box p {
+    margin: 0;
+}
+
+/* Tablet & Desktop Width */
+@media (min-width: 768px) {
+    .pkmn-container {
+        display: grid;
+        grid-template-columns: 0.45fr 1fr;
+    }
+
+    .pkmn-image {
+        width: 85%;
+    }
+}

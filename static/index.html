@@ -11,13 +11,13 @@
 
         <div id="vue-app">
             <form>
-                <label for="filter-cards-bar">Filter Cards:</label>
-                <input type="search" id="filter-cards-bar" name="filter-cards" placeholder="Filter Cards" v-model="filterCardsTerm"/>
+                <label for="filter-pkmn-bar">Filter Pokemon:</label>
+                <input type="search" id="filter-pkmn-bar" name="filter-pkmn" placeholder="Filter Pokemon" v-model="filterPkmnTerm"/>
             </form>
 
             <div id="main-grid" class="display-grid">
-                <div v-for="card in filterCards" :key="card.set_id_number">
-                    <img class="grid-card" :src="card.img_url" v-on:click="onCardClick(card.set_id, card.set_number)">
+                <div v-for="pkmn in filterPkmn" :key="pkmn.set_id_number">
+                    <img class="grid-pkmn" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.set_id, pkmn.set_number)">
                 </div>
             </div>
         </div>

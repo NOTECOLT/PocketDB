@@ -1,27 +1,27 @@
 new Vue({
     el: '#vue-app',
     data: {
-        cards: [],
-        filterCardsTerm: ''
+        pkmn: [],
+        filterPkmnTerm: ''
     },
     mounted() {
-        axios.get('/cards').then(response => {
-            this.cards = response.data;
+        axios.get('/all').then(response => {
+            this.pkmn = response.data;
         });
     },
     methods: {
-        onCardClick(set_id, set_number) {
-            window.location.href = `/card.html?set_id=${set_id}&set_number=${set_number}`;
+        onPkmnClick(set_id, set_number) {
+            // window.location.href = `/card.html?set_id=${set_id}&set_number=${set_number}`;
         }
     },
     computed: {
-        filterCards() {
-            const regex = new RegExp(this.filterCardsTerm, 'i');
-            const filteredCards = this.cards.filter(card => {
-                return regex.test(card.name);
+        filterPkmn() {
+            const regex = new RegExp(this.filterPkmnTerm, 'i');
+            const filteredPkmn = this.pkmn.filter(pkmn => {
+                return regex.test(pkmn.name);
             })
 
-            return filteredCards;
+            return filteredPkmn;
         }
     }
 });

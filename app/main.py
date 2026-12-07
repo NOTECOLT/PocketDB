@@ -1,12 +1,12 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from app.routers.cards_router import router as cards_router
+from app.routers.pkmn_router import router as pkmn_router
 
 async def lifespan(app: FastAPI):
     print("pocketdb starting.")
 
     # Add Routers
-    app.include_router(cards_router)
+    app.include_router(pkmn_router)
     app.mount("", StaticFiles(directory="static"), name="static")
     print("Initialized routers.")
 
