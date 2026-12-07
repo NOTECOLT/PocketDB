@@ -14,37 +14,79 @@
             <div class="pkmn-container" v-if="pkmn">
                 <div class="image-container">
                     <img class="pkmn-image" :src="pkmn.img_url">
-                </div>
-                <!-- <div>
+                </div>                
+                <div>
                     <div class="info-box">
                         <h1 class="pkmn-name">{{ pkmn.name }}</h1>
-                        {{ getDisplaypkmnType(pkmn.pkmn_type) }}
-                        <span v-if="pkmn.stage">- {{ getDisplayStage(pkmn.stage) }}</span> 
-                        <span v-if="pkmn.hp">- {{ pkmn.hp }} HP</span>
+                        {{ pkmn.species_id }}
                     </div>
                     <div class="info-box">
-                        <p><b>{{ pkmn.set_name }}</b> - {{ pkmn.set_code }}#{{ pkmn.set_number }} - {{ pkmn.rarity }}</p>
-                        <p v-if="pkmn.preevolution.length > 0">Evolves from {{ pkmn.preevolution }}</p>
-                    </div>  
-                    <div class="info-box" v-for="ability in pkmn.abilities" :key="ability.name">
-                        <b>Ability - {{ ability.name }}</b>
-                        <p>{{ ability.effect }}</p>
+                        <div class="stat-wrapper">
+                            <span class="stat-label bst">BST</span>
+                            <span class="stat-text bst"> {{ getBST }} </span>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">HP</span>
+                            <span class="stat-text">{{ pkmn.hp }}</span> 
+                            <div class="stat-bar">
+                                <div class="stat-fill"
+                                :style="{ width: (pkmn.hp / 200 * 100) + '%',
+                                        backgroundColor: getProgressColor(pkmn.hp / 200)
+                                        } "></div>
+                            </div>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">Attack</span>
+                            <span class="stat-text">{{ pkmn.attack }}</span> 
+                            <div class="stat-bar">
+                                <div class="stat-fill"  
+                                :style="{ width: (pkmn.attack / 200 * 100) + '%',
+                                        backgroundColor: getProgressColor(pkmn.attack / 200)
+                                        } "></div>
+                            </div>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">Defense</span>
+                            <span class="stat-text">{{ pkmn.defense }}</span> 
+                            <div class="stat-bar">
+                                <div class="stat-fill"  
+                                :style="{ width: (pkmn.defense / 200 * 100) + '%',
+                                        backgroundColor: getProgressColor(pkmn.defense / 200)
+                                        } "></div>
+                            </div>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">Sp. Attack</span>
+                            <span class="stat-text">{{ pkmn.sp_attack }}</span> 
+                            <div class="stat-bar" >
+                                <div class="stat-fill" 
+                                :style="{ width: (pkmn.sp_attack / 200 * 100) + '%',
+                                        backgroundColor: getProgressColor(pkmn.sp_attack / 200)
+                                        } "></div>
+                            </div>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">Sp. Defense</span>
+                            <span class="stat-text">{{ pkmn.sp_defense }}</span> 
+                            <div class="stat-bar">
+                                <div class="stat-fill" 
+                                    :style="{ width: (pkmn.sp_defense / 200 * 100) + '%',
+                                            backgroundColor: getProgressColor(pkmn.sp_defense / 200)
+                                            } "></div>
+                            </div>
+                        </div>
+                        <div class="stat-wrapper">
+                            <span class="stat-label">Speed</span>
+                            <span class="stat-text">{{ pkmn.speed }}</span> 
+                            <div class="stat-bar">
+                                <div class="stat-fill"
+                                :style="{ width: (pkmn.speed / 200 * 100) + '%',
+                                        backgroundColor: getProgressColor(pkmn.speed / 200)
+                                        } "></div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="info-box" v-for="attack in pkmn.attacks" :key="attack.name">
-                        <p><b>{{ attack.cost }} | {{ attack.name }}<span v-if="attack.damage"> - {{ attack.damage }}</span></b></p>
-                        <p>{{ attack.effect }}</p>
-                    </div>
-                    <div class="info-box">
-                        <p v-if="pkmn.weakness">Weakness: {{ pkmn.weakness }} +20</p>
-                        <p v-if="pkmn.retreat_cost">Retreat Cost: {{ pkmn.retreat_cost }}</p>
-                    </div>
-                    <div class="info-box">
-                        <p>Illustrated by {{ pkmn.artist }}</p>
-                    </div>
-                    <div class="info-box">
-                        <p><i>{{ pkmn.description }}</i></p>
-                    </div>
-                </div> -->
+                </div>
             </div>
         </div>
         

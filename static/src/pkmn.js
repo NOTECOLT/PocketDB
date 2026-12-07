@@ -42,8 +42,18 @@ new Vue({
                     return cardType + " Pokemon";
             }
 
+        },
+        getProgressColor(value) {
+            const percentage = Math.min(Math.max(value, 0), 1);
+
+            const hue = percentage * 120;
+
+            return `hsl(${hue}, 100%, 45%)`;
         }
     },
     computed: {
+        getBST() {
+            return this.pkmn.hp + this.pkmn.attack + this.pkmn.defense + this.pkmn.sp_attack + this.pkmn.sp_defense + this.pkmn.speed;
+        }
     }
 });
