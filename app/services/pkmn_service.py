@@ -1,9 +1,11 @@
 import sqlite3
 # from app.models.ability import Ability
 # from app.models.attack import Attack
+import app.repositories.species_repository as species_repo
 import app.repositories.form_repository as forms_repo
 # import app.repositories.attacks_repository as attacks_repo
 # import app.repositories.abilities_repository as abilities_repo
+from app.models.species import Species;
 from app.models.form import Form
 from app.models.form_thumbnail import FormThumbnail
 
@@ -21,9 +23,16 @@ from app.models.form_thumbnail import FormThumbnail
 #     ability = Ability(name=row["name"], effect=row["effect"])
 #     return ability
 
+def row_to_species(row: sqlite3.Row) -> Species:
+    """
+    Converts sqlite3.Row to a Species Object.
+    """
+    form = Species(id=row["id"], name=row["name"])
+    return form
+
 def row_to_form(row: sqlite3.Row) -> Form:
     """
-    Converts sqlite3.Row to a Card Object.
+    Converts sqlite3.Row to a Form Object.
     """
     form = Form(id=row["id"], species_id=row["species_id"], name=row["name"], img_url=row["img_url"], 
                 form_type=row["form_type"], type1=row["type1"], type2=row["type2"],
@@ -50,19 +59,17 @@ def get_form_thumbnails() -> list[Form]:
     pkmns = [*map(row_to_form_thumbnail, pkmn_rows)]
     return pkmns
 
-def get_form(id: int) -> list:
+def get_species(species_id: int) -> list:
     """
-    Retrieves one card from repository and returns card object
+    Retrieves one species with all forms from repository and returns species object
     """
-    
-    form_rows = forms_repo.select_form(id)
-    forms = [*map(row_to_form, form_rows)]
-    # for card in cards:
-    #     attack_rows = attacks_repo.select_attacks(card_id=card.card_id)
-    #     attacks = map(row_to_attack, attack_rows)
-    #     card.set_attacks(attacks)
 
-    #     ability_rows = abilities_repo.select_abilities(card_id=card.card_id)
-    #     abilities = map(row_to_ability, ability_rows)
-    #     card.set_abilities(abilities)
-    return forms
+    species_rows = species_repo.select_species(species_id);
+    speciess = [*map(row_to_species, species_rows)]
+
+    for species in speciess:
+        form_rows = forms_repo.select_forms(species.id)
+        forms = [*map(row_to_form, form_rows)]
+        species.set_forms(forms);
+
+    return speciess

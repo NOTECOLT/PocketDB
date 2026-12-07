@@ -41,7 +41,7 @@ class Form:
 
     def get_json(self):
         """
-        Generates a usable json object (dictionary from a card)
+        Generates a usable json object (dictionary from a form)
         """
         form_json = self.__dict__
         # form_json["attacks"] = [attack.__dict__ for attack in self.attacks]

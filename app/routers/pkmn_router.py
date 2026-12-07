@@ -16,14 +16,17 @@ def get_all_pkmn() -> list:
 
     return forms_json
 
-@router.get("/{id}")
-def get_pkmn(id: int) -> list:
+@router.get("/{species_id}")
+def get_pkmn(species_id: int) -> list:
     """
     Retrieves one pkmn object
     """
-    print("[CONTROLLER] Request Received GET PKMN (" + str(id) + ")")
-    forms = pkmn_service.get_form(id)
-    form_json = []
-    for form in forms:
-        form_json.append(form.get_json())
-    return form_json
+    print("[CONTROLLER] Request Received GET PKMN (" + str(species_id) + ")")
+    pkmns = pkmn_service.get_species(species_id)
+    pkmn_json = []
+    for pkmn in pkmns:
+        
+
+        pkmn_json.append(pkmn.get_json())
+    print(pkmn_json)
+    return pkmn_json

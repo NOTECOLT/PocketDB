@@ -6,13 +6,13 @@ new Vue({
     },
     mounted() {
         const urlParams = new URLSearchParams(window.location.search)
-        const formId = urlParams.get('id');
+        const speciesId = urlParams.get('id');
 
-        if (formId == null) {
+        if (speciesId == null) {
             window.location.href = '/index.html';
         }
 
-        axios.get(`/all/${formId}`).then(response => {
+        axios.get(`/all/${speciesId}`).then(response => {
             this.pkmn = response.data[0];
             console.log(this.pkmn);
             this.isLoading = true;
