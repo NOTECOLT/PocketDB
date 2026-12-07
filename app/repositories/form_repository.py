@@ -5,11 +5,23 @@ from app.utils import column_exists
 
 SELECT_FORM_QUERY = """
 SELECT 
-    f.id form_id,
+    f.id,
     f.species_id,
     f.name,
+    f.img_url,
+    f.form_type,
+    f.type1,
+    f.type2,
+    f.hp,
+    f.attack,
+    f.defense,
+    f.sp_attack,
+    f.sp_defense,
+    f.speed
 FROM 
-    forms f;
+    forms f
+WHERE
+    id=?;
 """
 
 # SELECT 
@@ -98,11 +110,11 @@ def select_all_form_thumbnails(filter_options: dict = None) -> list[sqlite3.Row]
     connection.close()
     return ret
 
-def select_form(set_id: int, set_number: int) -> list[sqlite3.Row]:
+def select_form(id: int) -> list[sqlite3.Row]:
     connection = sqlite3.connect(DATABASE_URL)
     connection.row_factory = sqlite3.Row
     with closing(connection.cursor()) as cursor:
-        forms = cursor.execute(SELECT_FORM_QUERY, [set_id, set_number])
+        forms = cursor.execute(SELECT_FORM_QUERY, [id])
         ret = forms.fetchall()
     connection.close()
     return ret

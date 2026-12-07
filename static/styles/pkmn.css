@@ -26,7 +26,8 @@
 
 .pkmn-image {
     width: 85vw;
-    box-shadow: 2px 1px 3px 0px rgb(93, 93, 93);
+    background-color: rgb(223, 227, 235);
+    padding: 10px;
 
     animation-name: fadeInUp;
     animation-duration: 0.5s;

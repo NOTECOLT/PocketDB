@@ -6,14 +6,13 @@ new Vue({
     },
     mounted() {
         const urlParams = new URLSearchParams(window.location.search)
-        const setId = urlParams.get('set_id');
-        const setNumber = urlParams.get('set_number');
+        const formId = urlParams.get('id');
 
-        if (setId == null || setNumber == null) {
+        if (formId == null) {
             window.location.href = '/index.html';
         }
 
-        axios.get(`/cards/${setId}/${setNumber}`).then(response => {
+        axios.get(`/all/${formId}`).then(response => {
             this.pkmn = response.data[0];
             console.log(this.pkmn);
             this.isLoading = true;

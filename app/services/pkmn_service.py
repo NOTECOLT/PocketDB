@@ -25,7 +25,10 @@ def row_to_form(row: sqlite3.Row) -> Form:
     """
     Converts sqlite3.Row to a Card Object.
     """
-    form = Form(id=row["id"], species_id=row["species_id"], name=row["name"])
+    form = Form(id=row["id"], species_id=row["species_id"], name=row["name"], img_url=row["img_url"], 
+                form_type=row["form_type"], type1=row["type1"], type2=row["type2"],
+                hp=row["hp"],attack=row["attack"],defense=row["defense"],sp_attack=row["sp_attack"],
+                sp_defense=row["sp_defense"],speed=row["speed"])
     return form
 
 def row_to_form_thumbnail(row: sqlite3.Row) -> Form:
@@ -47,12 +50,12 @@ def get_form_thumbnails() -> list[Form]:
     pkmns = [*map(row_to_form_thumbnail, pkmn_rows)]
     return pkmns
 
-def get_form(set_id: int, set_number: int) -> list:
+def get_form(id: int) -> list:
     """
     Retrieves one card from repository and returns card object
     """
     
-    form_rows = forms_repo.select_form(set_id, set_number)
+    form_rows = forms_repo.select_form(id)
     forms = [*map(row_to_form, form_rows)]
     # for card in cards:
     #     attack_rows = attacks_repo.select_attacks(card_id=card.card_id)

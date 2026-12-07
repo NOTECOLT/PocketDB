@@ -3,10 +3,21 @@ from app.config import IMAGES_URL
 # from app.models.attack import Attack
 
 class Form:
-    def __init__(self, id: int, species_id: int, name: str):  
+    def __init__(self, id: int, species_id: int, name: str, img_url: str, form_type: int, type1: int, type2: int,
+                 hp: int, attack: int, defense: int, sp_attack: int, sp_defense: int, speed: int):  
         self.id = id
         self.species_id = species_id
         self.name = name
+        self.img_url = IMAGES_URL + str(img_url)
+        self.form_type = form_type
+        self.type1 = type1
+        self.type2 = type2
+        self.hp = hp
+        self.attack = attack
+        self.defense = defense
+        self.sp_attack = sp_attack
+        self.sp_defense = sp_defense
+        self.speed = speed
 
         # if pokemon_id == None:
         #     self.pokemon_id = -1
