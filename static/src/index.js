@@ -2,7 +2,8 @@ new Vue({
     el: '#vue-app',
     data: {
         pkmn: [],
-        filterPkmnTerm: ''
+        searchPkmnTerm: '',
+        showAltForms: true
     },
     mounted() {
         axios.get('/all').then(response => {
@@ -15,13 +16,28 @@ new Vue({
         }
     },
     computed: {
-        filterPkmn() {
-            const regex = new RegExp(this.filterPkmnTerm, 'i');
-            const filteredPkmn = this.pkmn.filter(pkmn => {
+        searchPkmn() {
+            const regex = new RegExp(this.searchPkmnTerm, 'i');
+            let searchedPkmn = this.pkmn;
+
+            // remove all alt forms
+            if (!this.showAltForms) {
+                const uniqueSpecies = new Set();
+                searchedPkmn = searchedPkmn.filter(form => {
+                    if (uniqueSpecies.has(form.species_id)) {
+                        return false;
+                    }
+
+                    uniqueSpecies.add(form.species_id);
+                    return true;
+                })
+            }
+            searchedPkmn = searchedPkmn.filter(pkmn => {
                 return regex.test(pkmn.name);
             })
-
-            return filteredPkmn;
+            
+            console.log(searchedPkmn);
+            return searchedPkmn;
         }
     }
 });

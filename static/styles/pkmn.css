@@ -1,6 +1,7 @@
 .pkmn-container {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 20px;
 }
 
 .images-container {
@@ -35,9 +36,11 @@
     cursor: pointer;
 
     transition: background-color 0.2s ease;
+    transition: transform 0.2s ease;
 }
 
 .alt-form-image:hover {
+    transform: scale(1.1);
     background-color: rgb(223, 227, 235);
 }
 

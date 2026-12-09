@@ -49,14 +49,21 @@ body {
     background-color: rgb(223, 227, 235);
     border-radius: 5px;
 
+    transition: background-color 0.2s ease;
+    transition: transform 0.2s ease;
+}
+
+.grid-pkmn:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+    background-color: rgb(159, 159, 208);
+}
+
+.grid-cell-wrapper {
     animation-name: fadeInUp;
     animation-duration: 0.5s;
     animation-timing-function: ease-out;
     animation-fill-mode: backwards;
-}
-
-.grid-pkmn:hover {
-    cursor: pointer;
 }
 
 h1 {

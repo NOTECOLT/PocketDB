@@ -10,15 +10,19 @@
         <header></header>
 
         <div id="vue-app">
+            <!-- Control bar -->
             <form>
-                <label for="filter-pkmn-bar">Filter Pokemon:</label>
-                <input type="search" id="filter-pkmn-bar" name="filter-pkmn" placeholder="Filter Pokemon" v-model="filterPkmnTerm"/>
+                <label for="search-pkmn-bar">Search Pokemon:</label>
+                <input type="search" id="search-pkmn-bar" name="search-pkmn" placeholder="Search Pokemon" v-model="searchPkmnTerm"/>
+                <label for="show-alt-forms-cb">Show Alternate Forms:</label><input id="show-alt-forms-cb" type="checkbox" v-model="showAltForms"/>
             </form>
 
             <div id="main-grid" class="display-grid">
-                <div v-for="pkmn in filterPkmn" :key="pkmn.set_id_number">
-                    <img class="grid-pkmn" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.species_id, pkmn.id)">
-                    {{pkmn.species_id}} {{pkmn.name}}
+                <div v-for="pkmn in searchPkmn" :key="pkmn.set_id_number">
+                    <div class="grid-cell-wrapper">
+                        <img class="grid-pkmn" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.species_id, pkmn.id)">
+                        {{pkmn.name}}
+                    </div>
                 </div>
             </div>
         </div>
