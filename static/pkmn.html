@@ -39,7 +39,14 @@
                 <div>
                     <div class="info-box">
                         <h1 class="pkmn-name">{{ currentForm.name }}</h1>
-                        {{ currentForm.species_id }}
+                        #{{ currentForm.species_id }} &middot; 
+                        <span class="type-label" 
+                                :style="{ color: type1.color, backgroundColor: type1.bg }">
+                            {{ type1.label }}</span>
+                        <span class="type-label" 
+                                v-if="type2 != null" 
+                                :style="{ color: type2.color,backgroundColor: type2.bg }">
+                            {{ type2.label }}</span> 
                     </div>
                     <div class="info-box">
                         <div class="stat-wrapper">

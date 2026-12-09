@@ -1,3 +1,5 @@
+import { getTypeObject } from "./lookups.js";
+
 new Vue({
     el: '#vue-app',
     data: {
@@ -8,6 +10,8 @@ new Vue({
         forms: null,
         currentForm: null,
         stats: null,
+        type1: null,
+        type2: null,
 
         isLoading: false
     },
@@ -44,8 +48,10 @@ new Vue({
                 {label: "Defense", value: form.defense},
                 {label: "Sp. Attack", value: form.sp_attack},
                 {label: "Sp.Defense", value: form.sp_defense},
-                {label: "Speed", value: form.speed}
+                {label: "Speed", value: form.speed},
             ]
+            this.type1 = getTypeObject(form.type1);
+            this.type2 = getTypeObject(form.type2);
             
             console.log(this.forms);
             this.isLoading = true;
@@ -54,7 +60,16 @@ new Vue({
     methods: {
         getProgressColor(value) {
             const percentage = Math.min(Math.max(value, 0), 1);
-            const hue = percentage * 120;
+
+            let hue;
+
+            if (percentage < 0.5) {
+                // Red (0) -> Green (90)
+                hue = (percentage / 0.5) * 90;
+            } else {
+                // Green (60) -> Blue (200)
+                hue = 90 + ((percentage - 0.5) / 0.5) * 110;
+            }
 
             return `hsl(${hue}, 100%, 45%)`;
         },

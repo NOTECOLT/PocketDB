@@ -63,6 +63,12 @@ h1 {
     font-family: 'OPTIFuturaDemiBold';
 }
 
+.type-label {
+    padding: 1px 8px;
+    margin: 1px;
+    border-radius: 5px;
+}
+
 /* Tablet Width */
 @media (min-width: 768px) {
     .display-grid {
