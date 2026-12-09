@@ -35,6 +35,12 @@ body {
     font-family: 'Montserrat';
 }
 
+.note {
+    font-weight: lighter;
+    font-size: smaller;
+    color: rgb(73, 73, 73);
+}
+
 .display-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -66,8 +72,12 @@ body {
     animation-fill-mode: backwards;
 }
 
-h1 {
+h1, h2 {
     font-family: 'OPTIFuturaDemiBold';
+}
+
+h1, h2, p {
+    text-align: center;
 }
 
 .type-label {
@@ -82,6 +92,10 @@ h1 {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
     }   
+
+    h1, h2, p {
+        text-align: left;
+    }
 }
 
 /* Desktop Width */

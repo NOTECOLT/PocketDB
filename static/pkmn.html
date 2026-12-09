@@ -40,14 +40,16 @@
                     <!-- Nameplate -->
                     <div class="info-box">
                         <h1 class="pkmn-name">{{ currentForm.name }}</h1>
-                        #{{ currentForm.species_id }} &middot; 
-                        <span class="type-label" 
-                                :style="{ color: type1.color, backgroundColor: type1.bg }">
-                            {{ type1.label }}</span>
-                        <span class="type-label" 
-                                v-if="type2 != null" 
-                                :style="{ color: type2.color,backgroundColor: type2.bg }">
-                            {{ type2.label }}</span> 
+                        <p>
+                            #{{ currentForm.species_id }} &middot;
+                            <span class="type-label" 
+                                    :style="{ color: type1.color, backgroundColor: type1.bg }">
+                                {{ type1.label }}</span>
+                            <span class="type-label" 
+                                    v-if="type2 != null" 
+                                    :style="{ color: type2.color,backgroundColor: type2.bg }">
+                                {{ type2.label }}</span> 
+                         </p>
                     </div>
 
                     <!-- Stats -->
@@ -72,9 +74,10 @@
 
                     <!-- Abilities -->
                     <div class="info-box">
-                        Abilities
+                        <h2>Abilities</h2>
                         <div class="info-box ability-wrapper" v-for="ability in currentForm.abilities" :key="ability.id">
-                            {{ ability.name }} <span v-if="ability.is_hidden">(Hidden Ability)</span> - {{ ability.description }}
+                            <div><p class="ability-name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
+                            <div><p>{{ ability.description }}</p></div>
                         </div>
                     </div>
                 </div>

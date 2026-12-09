@@ -6,7 +6,7 @@
 
 .images-container {
     display: grid;
-    grid-template-rows: auto 20px;
+    grid-template-rows: auto 100%;
 }
 
 .alt-forms-container {
@@ -53,7 +53,7 @@
 }
 
 .pkmn-image {
-    width: 85vw;
+    width: 60vw;
     background-color: rgb(223, 227, 235);
     padding: 10px;
     border-radius: 10px;
@@ -78,10 +78,17 @@
 }
 
 /* Ability Display */
+.ability-name {
+    font-weight: bolder;
+}
 .ability-wrapper {
+    display: grid;
+    align-items: center;
+    grid-template-rows: auto auto;
     background-color: rgb(223, 227, 235);
     border-radius: 5px;
-    margin: 5px;
+    margin: 5px 0;
+    gap: 0 5px;
 }
 
 /* Stat bar Display */
@@ -112,6 +119,14 @@
 .stat-fill {
     height: 100%;
     border-radius: 2px;
+
+    animation: fillStat 0.8s ease-out forwards;
+}
+
+@keyframes fillStat {
+    from {
+        width: 0%;
+    }
 }
 
 /* Tablet & Desktop Width */
@@ -123,5 +138,14 @@
 
     .pkmn-image {
         width: 85%;
+    }
+
+    .ability-name {
+        text-align: center;
+    }
+
+    .ability-wrapper {
+        display: grid;
+        grid-template-columns: 15% auto;
     }
 }
