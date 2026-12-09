@@ -42,7 +42,7 @@ def row_to_form(row: sqlite3.Row) -> Form:
 
 def row_to_form_thumbnail(row: sqlite3.Row) -> Form:
     """
-    Converts sqlite3.Row to a Card Object. This makes it easier to 
+    Converts sqlite3.Row to a Form Thumbnail Object. 
     """
     thumbnail = FormThumbnail(id=row["id"], species_id = row["species_id"], name=row["name"], img_url=row["img_url"])
     return thumbnail
@@ -52,7 +52,7 @@ def row_to_form_thumbnail(row: sqlite3.Row) -> Form:
 
 def get_form_thumbnails() -> list[Form]:
     """
-    Retrieves a list of cards from repository and returns card thumbnails
+    Retrieves a list of cards from repository and returns form thumbnails
     """
     
     pkmn_rows = forms_repo.select_all_form_thumbnails()

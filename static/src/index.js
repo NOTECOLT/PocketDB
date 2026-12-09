@@ -10,8 +10,8 @@ new Vue({
         });
     },
     methods: {
-        onPkmnClick(id) {
-            window.location.href = `/pkmn.html?id=${id}`;
+        onPkmnClick(species_id, form_id) {
+            window.location.href = `/pkmn.html?species_id=${species_id}&form_id=${form_id}`;
         }
     },
     computed: {

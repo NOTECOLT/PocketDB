@@ -3,7 +3,45 @@
     grid-template-columns: 1fr;
 }
 
-.image-container {
+.images-container {
+    display: grid;
+    grid-template-rows: auto 20px;
+}
+
+.alt-forms-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.alt-forms-container > div {
+    flex: 1 1 90px;
+    max-width: 90px;
+}
+
+.alt-form-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 5px;
+    padding: 5px;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.alt-form-image:hover {
+    background-color: rgb(223, 227, 235);
+}
+
+.sprite-container {
     text-align: center;
 }
 
@@ -11,8 +49,16 @@
     margin: 0 0 10px 0;
 }
 
-.pkmn-attack {
-    padding: 5px;
+.pkmn-image {
+    width: 85vw;
+    background-color: rgb(223, 227, 235);
+    padding: 10px;
+    border-radius: 10px;
+
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
 }
 
 .info-box {
@@ -24,20 +70,11 @@
     animation-fill-mode: backwards;
 }
 
-.pkmn-image {
-    width: 85vw;
-    background-color: rgb(223, 227, 235);
-    padding: 10px;
-
-    animation-name: fadeInUp;
-    animation-duration: 0.5s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards;
-}
-
 .info-box p {
     margin: 0;
 }
+
+/* Stat bar Display */
 
 .bst {
     font-weight: 700;

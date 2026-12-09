@@ -47,6 +47,7 @@ body {
     padding: 5px;
     height: auto;
     background-color: rgb(223, 227, 235);
+    border-radius: 5px;
 
     animation-name: fadeInUp;
     animation-duration: 0.5s;
@@ -66,7 +67,7 @@ h1 {
 @media (min-width: 768px) {
     .display-grid {
         display: grid;
-        grid-template-columns: repeat(7, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }   
 }
 

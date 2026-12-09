@@ -11,78 +11,51 @@
         <header></header>
 
         <div id="vue-app" v-cloak>
-            <div class="pkmn-container" v-if="pkmn">
-                <div class="image-container">
-                    <img class="pkmn-image" :src="pkmn.img_url">
-                </div>                
+            <div class="pkmn-container" v-if="currentForm">
+
+                <!-- Image Display -->
+                <div class="images-container">
+
+
+                    <!-- Main Pokemon Image -->
+                    <div class="sprite-container">
+                        <img class="pkmn-image" :src="currentForm.img_url">
+                    </div> 
+        
+                    <!-- Alternate Forms -->
+                    <div v-if="forms.length > 1" class="alt-forms-container">
+                        <div v-for="form in forms">
+                            <div class="sprite-container">
+                                <img class="alt-form-image" :src="form.img_url" v-on:click="onFormClick(form.id)">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+     
+                
+                
+                <!-- Main Data -->
                 <div>
                     <div class="info-box">
-                        <h1 class="pkmn-name">{{ pkmn.name }}</h1>
-                        {{ pkmn.species_id }}
+                        <h1 class="pkmn-name">{{ currentForm.name }}</h1>
+                        {{ currentForm.species_id }}
                     </div>
                     <div class="info-box">
                         <div class="stat-wrapper">
                             <span class="stat-label bst">BST</span>
                             <span class="stat-text bst"> {{ getBST }} </span>
                         </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">HP</span>
-                            <span class="stat-text">{{ pkmn.hp }}</span> 
-                            <div class="stat-bar">
-                                <div class="stat-fill"
-                                :style="{ width: (pkmn.hp / 200 * 100) + '%',
-                                        backgroundColor: getProgressColor(pkmn.hp / 200)
-                                        } "></div>
-                            </div>
-                        </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">Attack</span>
-                            <span class="stat-text">{{ pkmn.attack }}</span> 
-                            <div class="stat-bar">
-                                <div class="stat-fill"  
-                                :style="{ width: (pkmn.attack / 200 * 100) + '%',
-                                        backgroundColor: getProgressColor(pkmn.attack / 200)
-                                        } "></div>
-                            </div>
-                        </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">Defense</span>
-                            <span class="stat-text">{{ pkmn.defense }}</span> 
-                            <div class="stat-bar">
-                                <div class="stat-fill"  
-                                :style="{ width: (pkmn.defense / 200 * 100) + '%',
-                                        backgroundColor: getProgressColor(pkmn.defense / 200)
-                                        } "></div>
-                            </div>
-                        </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">Sp. Attack</span>
-                            <span class="stat-text">{{ pkmn.sp_attack }}</span> 
-                            <div class="stat-bar" >
-                                <div class="stat-fill" 
-                                :style="{ width: (pkmn.sp_attack / 200 * 100) + '%',
-                                        backgroundColor: getProgressColor(pkmn.sp_attack / 200)
-                                        } "></div>
-                            </div>
-                        </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">Sp. Defense</span>
-                            <span class="stat-text">{{ pkmn.sp_defense }}</span> 
-                            <div class="stat-bar">
-                                <div class="stat-fill" 
-                                    :style="{ width: (pkmn.sp_defense / 200 * 100) + '%',
-                                            backgroundColor: getProgressColor(pkmn.sp_defense / 200)
+                        <div v-for="stat in stats" :key="stat.label">
+                            <div class="stat-wrapper">
+                                <span class="stat-label">{{ stat.label }}</span>
+                                <span class="stat-text">{{ stat.value }}</span> 
+                                <div class="stat-bar">
+                                    <div class="stat-fill"
+                                    :style="{ width: (stat.value / 255 * 100) + '%',
+                                            backgroundColor: getProgressColor(stat.value / 255)
                                             } "></div>
-                            </div>
-                        </div>
-                        <div class="stat-wrapper">
-                            <span class="stat-label">Speed</span>
-                            <span class="stat-text">{{ pkmn.speed }}</span> 
-                            <div class="stat-bar">
-                                <div class="stat-fill"
-                                :style="{ width: (pkmn.speed / 200 * 100) + '%',
-                                        backgroundColor: getProgressColor(pkmn.speed / 200)
-                                        } "></div>
+                                </div>
                             </div>
                         </div>
                     </div>

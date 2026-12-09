@@ -1,59 +1,70 @@
 new Vue({
     el: '#vue-app',
     data: {
-        pkmn: null,
+        speciesId: -1,
+        formId: -1,
+
+        // following is loaded from /all/${speciesId} endpoint
+        forms: null,
+        currentForm: null,
+        stats: null,
+
         isLoading: false
     },
     mounted() {
         const urlParams = new URLSearchParams(window.location.search)
-        const speciesId = urlParams.get('id');
+        this.speciesId = urlParams.get('species_id');
+        this.formId = urlParams.get('form_id');
 
-        if (speciesId == null) {
+        // if species is invalid
+        if (this.speciesId == null) {
             window.location.href = '/index.html';
         }
 
-        axios.get(`/all/${speciesId}`).then(response => {
-            this.pkmn = response.data[0];
-            console.log(this.pkmn);
+        // Loads data from webserver
+        axios.get(`/all/${this.speciesId}`).then(response => {
+            this.forms = response.data[0].forms;
+
+            var form;
+            if (this.formId == undefined || this.formId == null) {
+                form = this.forms[0];
+            } else {
+                form = this.forms.find(form => form.id == this.formId)
+            }
+
+            // if form is invalid or absent, default to first form
+            if (form == null || form == undefined) {
+                form = this.forms[0];
+            }
+
+            this.currentForm = form;
+            this.stats = [
+                {label: "HP", value: form.hp},
+                {label: "Attack", value: form.attack},
+                {label: "Defense", value: form.defense},
+                {label: "Sp. Attack", value: form.sp_attack},
+                {label: "Sp.Defense", value: form.sp_defense},
+                {label: "Speed", value: form.speed}
+            ]
+            
+            console.log(this.forms);
             this.isLoading = true;
         });
     },
     methods: {
-        getDisplayStage(stageInt) {
-            switch(stageInt) {
-                case 1:
-                    return "Basic";
-                case 2:
-                    return "Stage 1";
-                case 3:
-                    return "Stage 2";
-                default:
-                    return "";
-            }
-        },
-        getDisplayCardType(cardType) {
-            switch (cardType) {
-                case "Item":
-                case "Supporter":
-                case "Tool":
-                case "Stadium":
-                    return "Trainer - " + cardType;
-                default:
-                    return cardType + " Pokemon";
-            }
-
-        },
         getProgressColor(value) {
             const percentage = Math.min(Math.max(value, 0), 1);
-
             const hue = percentage * 120;
 
             return `hsl(${hue}, 100%, 45%)`;
+        },
+        onFormClick(form_id) {
+            window.location.href = `/pkmn.html?species_id=${this.speciesId}&form_id=${form_id}`;
         }
     },
     computed: {
         getBST() {
-            return this.pkmn.hp + this.pkmn.attack + this.pkmn.defense + this.pkmn.sp_attack + this.pkmn.sp_defense + this.pkmn.speed;
+            return this.currentForm.hp + this.currentForm.attack + this.currentForm.defense + this.currentForm.sp_attack + this.currentForm.sp_defense + this.currentForm.speed;
         }
     }
 });
