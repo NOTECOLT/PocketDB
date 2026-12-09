@@ -37,6 +37,7 @@
                 
                 <!-- Main Data -->
                 <div>
+                    <!-- Nameplate -->
                     <div class="info-box">
                         <h1 class="pkmn-name">{{ currentForm.name }}</h1>
                         #{{ currentForm.species_id }} &middot; 
@@ -48,6 +49,8 @@
                                 :style="{ color: type2.color,backgroundColor: type2.bg }">
                             {{ type2.label }}</span> 
                     </div>
+
+                    <!-- Stats -->
                     <div class="info-box">
                         <div class="stat-wrapper">
                             <span class="stat-label bst">BST</span>
@@ -64,6 +67,14 @@
                                             } "></div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Abilities -->
+                    <div class="info-box">
+                        Abilities
+                        <div class="info-box ability-wrapper" v-for="ability in currentForm.abilities" :key="ability.id">
+                            {{ ability.name }} <span v-if="ability.is_hidden">(Hidden Ability)</span> - {{ ability.description }}
                         </div>
                     </div>
                 </div>

@@ -1,10 +1,8 @@
 import sqlite3
-# from app.models.ability import Ability
-# from app.models.attack import Attack
+import json
+from app.models.ability import Ability
 import app.repositories.species_repository as species_repo
 import app.repositories.form_repository as forms_repo
-# import app.repositories.attacks_repository as attacks_repo
-# import app.repositories.abilities_repository as abilities_repo
 from app.models.species import Species;
 from app.models.form import Form
 from app.models.form_thumbnail import FormThumbnail
@@ -16,12 +14,12 @@ from app.models.form_thumbnail import FormThumbnail
 #     attack = Attack(name=row["name"], cost=row["cost"], damage=row["damage"], effect=row["effect"])
 #     return attack
 
-# def row_to_ability(row: sqlite3.Row) -> Ability:
-#     """
-#     Converts sqlite3.Row to an Ability Object
-#     """
-#     ability = Ability(name=row["name"], effect=row["effect"])
-#     return ability
+def json_to_ability(row: dict) -> Ability:
+    """
+    Converts dict to a Row Object.
+    """
+    ability = Ability(id=row["id"], name=row["name"], description=row["description"], is_hidden=row["is_hidden"])
+    return ability
 
 def row_to_species(row: sqlite3.Row) -> Species:
     """
@@ -34,10 +32,15 @@ def row_to_form(row: sqlite3.Row) -> Form:
     """
     Converts sqlite3.Row to a Form Object.
     """
+
+    abilities_json = json.loads(row["abilities"] or "[]")
+    abilities = sorted([*map(json_to_ability, abilities_json)], key=lambda ability: ability.is_hidden)
+
     form = Form(id=row["id"], species_id=row["species_id"], name=row["name"], img_url=row["img_url"], 
                 form_type=row["form_type"], type1=row["type1"], type2=row["type2"],
                 hp=row["hp"],attack=row["attack"],defense=row["defense"],sp_attack=row["sp_attack"],
-                sp_defense=row["sp_defense"],speed=row["speed"])
+                sp_defense=row["sp_defense"],speed=row["speed"], abilities=abilities)
+    
     return form
 
 def row_to_form_thumbnail(row: sqlite3.Row) -> Form:
@@ -64,12 +67,12 @@ def get_species(species_id: int) -> list:
     Retrieves one species with all forms from repository and returns species object
     """
 
-    species_rows = species_repo.select_species(species_id);
+    species_rows = species_repo.select_species(species_id)
     speciess = [*map(row_to_species, species_rows)]
 
     for species in speciess:
         form_rows = forms_repo.select_forms(species.id)
         forms = [*map(row_to_form, form_rows)]
-        species.set_forms(forms);
+        species.set_forms(forms)
 
     return speciess

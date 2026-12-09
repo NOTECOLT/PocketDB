@@ -23,10 +23,9 @@ def get_pkmn(species_id: int) -> list:
     """
     print("[CONTROLLER] Request Received GET PKMN (" + str(species_id) + ")")
     pkmns = pkmn_service.get_species(species_id)
+
     pkmn_json = []
     for pkmn in pkmns:
-        
-
         pkmn_json.append(pkmn.get_json())
-    print(pkmn_json)
+
     return pkmn_json

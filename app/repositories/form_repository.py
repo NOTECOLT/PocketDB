@@ -3,27 +3,6 @@ from contextlib import closing
 from app.config import DATABASE_URL
 from app.utils import column_exists
 
-SELECT_FORM_QUERY = """
-SELECT 
-    f.id,
-    f.species_id,
-    f.name,
-    f.img_url,
-    f.form_type,
-    f.type1,
-    f.type2,
-    f.hp,
-    f.attack,
-    f.defense,
-    f.sp_attack,
-    f.sp_defense,
-    f.speed
-FROM 
-    forms f
-WHERE
-    id=?;
-"""
-
 SELECT_FORMS_QUERY = """
 SELECT 
     f.id,
@@ -38,11 +17,24 @@ SELECT
     f.defense,
     f.sp_attack,
     f.sp_defense,
-    f.speed
+    f.speed,
+    json_group_array(
+        json_object(
+            'id', a.id,
+            'name', a.name,
+            'description', a.description,
+            'is_hidden', fa.is_hidden
+        )
+    ) FILTER (WHERE a.id IS NOT NULL) AS abilities
 FROM 
     forms f
+LEFT JOIN form_abilities fa
+    ON f.id = fa.form_id
+LEFT JOIN abilities a
+    ON fa.ability_id = a.id
 WHERE
-    species_id=?;
+    species_id=?
+GROUP BY f.id;
 """
 
 def get_select_all_thumbs_query(cursor: sqlite3.Cursor, filter_options: dict) -> str:
@@ -100,13 +92,4 @@ def select_forms(species_id: int) -> list[sqlite3.Row]:
         ret = forms.fetchall()
     connection.close()
 
-    return ret
-
-def select_form(id: int) -> list[sqlite3.Row]:
-    connection = sqlite3.connect(DATABASE_URL)
-    connection.row_factory = sqlite3.Row
-    with closing(connection.cursor()) as cursor:
-        forms = cursor.execute(SELECT_FORM_QUERY, [id])
-        ret = forms.fetchall()
-    connection.close()
     return ret

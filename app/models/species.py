@@ -11,7 +11,7 @@ class Species:
         Generates a usable json object (dictionary from a species)
         """
         species_json = self.__dict__
-        species_json["forms"] = [form.__dict__ for form in self.forms]
+        species_json["forms"] = [form.get_json() for form in self.forms]
 
         return species_json
     
