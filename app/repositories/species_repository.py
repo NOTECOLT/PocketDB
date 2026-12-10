@@ -17,7 +17,7 @@ def select_species(id: int) -> list[sqlite3.Row]:
     connection = sqlite3.connect(DATABASE_URL)
     connection.row_factory = sqlite3.Row
     with closing(connection.cursor()) as cursor:
-        forms = cursor.execute(SELECT_SPECIES_QUERY, [id])
-        ret = forms.fetchall()
+        species = cursor.execute(SELECT_SPECIES_QUERY, [id])
+        ret = species.fetchall()
     connection.close()
     return ret

@@ -1,10 +1,10 @@
 from app.config import IMAGES_URL
 from app.models.ability import Ability
-# from app.models.attack import Attack
 
 class Form:
     def __init__(self, id: int, species_id: int, name: str, img_url: str, form_type: int, type1: int, type2: int,
-                 hp: int, attack: int, defense: int, sp_attack: int, sp_defense: int, speed: int, abilities: list[Ability]):  
+                 hp: int, attack: int, defense: int, sp_attack: int, sp_defense: int, speed: int, abilities: list[Ability],
+                 moveset_id: int):  
         self.id = id
         self.species_id = species_id
         self.name = name
@@ -19,6 +19,7 @@ class Form:
         self.sp_defense = sp_defense
         self.speed = speed
         self.abilities = abilities
+        self.moveset_id = moveset_id
 
     def get_json(self):
         """

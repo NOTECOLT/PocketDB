@@ -18,6 +18,7 @@ SELECT
     f.sp_attack,
     f.sp_defense,
     f.speed,
+    f.moveset_id,
     json_group_array(
         json_object(
             'id', a.id,
