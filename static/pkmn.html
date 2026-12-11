@@ -94,29 +94,31 @@
                         <h2>Moves</h2>
                         <div class="info-box move-wrapper" v-for="move in getCurrentMoveset" :key="move.id">
                             <div><p class="name">{{ move.name }}</p></div>
-                            <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
-                                        :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
-                                {{ getTypeObject(move.type).label }}</span></p>
-                                <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
-                                        :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
-                                {{ getCategoryObject(move.category).label }}</span></p>
-                            </div>
-                            <div>
-                                <p class="note">Power</p>
-                                <p v-if="move.power">
-                                    {{ move.power }}
-                                </p>
-                                <p v-else>&mdash;</p>
-                            </div>
-                            <div>
-                                <p>{{ move.pp }} <span class="note">PP</span></p>
-                            </div>
-                            <div>
-                                <p class="note">Accuracy</p>
-                                <p v-if="move.accuracy">
-                                    {{ move.accuracy }}%
-                                </p>
-                                <p v-else>&mdash;</p>                    
+                            <div class="move-stats">     
+                                <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
+                                            :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
+                                    {{ getTypeObject(move.type).label }}</span></p>
+                                    <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
+                                            :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
+                                    {{ getCategoryObject(move.category).label }}</span></p>
+                                </div>
+                                <div>
+                                    <p class="note">Power</p>
+                                    <p v-if="move.power">
+                                        {{ move.power }}
+                                    </p>
+                                    <p v-else>&mdash;</p>
+                                </div>
+                                <div>
+                                    <p>{{ move.pp }} <span class="note">PP</span></p>
+                                </div>
+                                <div>
+                                    <p class="note">Accuracy</p>
+                                    <p v-if="move.accuracy">
+                                        {{ move.accuracy }}%
+                                    </p>
+                                    <p v-else>&mdash;</p>                    
+                                </div>
                             </div>
                             <div><p style="font-weight: light;">{{ move.description }}</p></div>
                         </div>

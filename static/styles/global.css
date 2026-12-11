@@ -44,28 +44,47 @@ body {
 .display-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 15px 0;
     margin: 20px 0;
 }
 
-.grid-pkmn {
-    width: 100px;
+.grid-pkmn-box {
+    position: relative;
+    display: inline-block;
     padding: 5px;
-    height: auto;
     background-color: rgb(223, 227, 235);
     border-radius: 5px;
-
-    transition: background-color 0.2s ease;
-    transition: transform 0.2s ease;
+    overflow: hidden;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.grid-pkmn:hover {
+.grid-pkmn-box:hover {
     transform: scale(1.1);
     cursor: pointer;
     background-color: rgb(159, 159, 208);
 }
 
+.dex-number {
+    position: absolute;
+    top: 4px;
+    left: 6px;
+    font-size: larger;
+    font-weight: bolder;
+    color: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    user-select: none;
+}
+
+.grid-pkmn-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100px;
+    height: auto;
+}
+
 .grid-cell-wrapper {
+    text-align: center;
     animation-name: fadeInUp;
     animation-duration: 0.5s;
     animation-timing-function: ease-out;

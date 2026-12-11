@@ -140,6 +140,13 @@
     padding: 10px 5px;
 }
 
+.move-stats {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    margin: 5px 0;
+    gap: 5px 5px;
+    align-items: center;
+}
 
 /* Tablet & Desktop Width */
 @media (min-width: 768px) {
@@ -170,7 +177,15 @@
     /* Move display */
     .move-wrapper {
         display: grid;
-        grid-template-columns: 12% 100px  70px 70px 70px auto;
+        grid-template-columns: 12% min-content auto;
         gap: 0 5px;
+    }
+
+    .move-stats {
+        display: grid;
+        grid-template-columns: 100px 70px 70px 70px;
+        margin: 5px 0;
+        gap: 5px 5px;
+        align-items: center;
     }
 }

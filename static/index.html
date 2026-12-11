@@ -20,8 +20,11 @@
             <div id="main-grid" class="display-grid">
                 <div v-for="pkmn in searchPkmn" :key="pkmn.set_id_number">
                     <div class="grid-cell-wrapper">
-                        <img class="grid-pkmn" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.species_id, pkmn.id)">
-                        {{pkmn.name}}
+                        <div class="grid-pkmn-box">
+                            <span class="dex-number">#{{ pkmn.species_id }}</span>
+                            <img class="grid-pkmn-img" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.species_id, pkmn.id)">
+                        </div>
+                        <span class="note">{{pkmn.name}}</span>
                     </div>
                 </div>
             </div>
