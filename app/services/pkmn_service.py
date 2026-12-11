@@ -15,7 +15,7 @@ def row_to_move(row: sqlite3.Row) -> Move:
     Converts sqlite3.Row to an Move Object
     """
     move = Move(id=row["id"], name=row["name"], type=row["type"], category=row["category"], 
-                  pp=row["pp"], power=row["power"], accuracy=row["accuracy"])
+                  pp=row["pp"], power=row["power"], accuracy=row["accuracy"], description=row["description"])
     return move
 
 def json_to_ability(row: dict) -> Ability:

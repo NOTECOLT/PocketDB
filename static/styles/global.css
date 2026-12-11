@@ -31,7 +31,7 @@
 }
 
 body {
-    padding: 5px;
+    margin: 20px 5px;
     font-family: 'Montserrat';
 }
 
@@ -43,7 +43,7 @@ body {
 
 .display-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
     margin: 20px 0;
 }
@@ -74,6 +74,7 @@ body {
 
 h1, h2 {
     font-family: 'OPTIFuturaDemiBold';
+    margin: 5px;
 }
 
 h1, h2, p {
@@ -81,13 +82,32 @@ h1, h2, p {
 }
 
 .type-label {
+    width: 60px;
+    display: inline-block;
     padding: 1px 8px;
-    margin: 1px;
+    margin: 2px;
     border-radius: 5px;
+    font-size: small;
+    text-align: center;
+}
+
+.category-label {
+    width: 60px;
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 2px;
+    border-radius: 5px;
+    font-size: small;
+    text-align: center;
+    border: 1px solid black;
 }
 
 /* Tablet Width */
 @media (min-width: 768px) {
+    body {
+        margin: 20px 10%;
+    }
+
     .display-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -102,6 +122,6 @@ h1, h2, p {
 @media (min-width: 1024px) {
     .display-grid {
         display: grid;
-        grid-template-columns: repeat(10, 1fr);
+        grid-template-columns: repeat(8, 1fr);
     }   
 }

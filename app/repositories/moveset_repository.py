@@ -11,7 +11,8 @@ SELECT
     m.category,
     m.pp,
     m.power,
-    m.accuracy
+    m.accuracy,
+    m.description
 FROM
     movesets ms
 LEFT JOIN moves m

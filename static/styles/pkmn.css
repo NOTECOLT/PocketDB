@@ -1,21 +1,22 @@
-.pkmn-container {
+@keyframes fillStat {
+    from {
+        width: 0%;
+    }
+}
+
+.basic-data-container {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
 }
 
-.images-container {
-    display: grid;
-    grid-template-rows: auto 100%;
-}
-
 .alt-forms-container {
     display: flex;
-    flex-direction: row;
-    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 100%;
     gap: 10px;
-    width: 100%;
-    min-width: 0;
+    justify-content: center;
+    place-items: center;
 
     animation-name: fadeInUp;
     animation-duration: 0.5s;
@@ -24,8 +25,8 @@
 }
 
 .alt-forms-container > div {
-    flex: 1 1 90px;
-    max-width: 90px;
+    flex: 0 1 90px;
+    max-width: 60px;
 }
 
 .alt-form-image {
@@ -46,6 +47,7 @@
 
 .sprite-container {
     text-align: center;
+    height: max-content
 }
 
 .pkmn-name {
@@ -75,20 +77,6 @@
 
 .info-box p {
     margin: 0;
-}
-
-/* Ability Display */
-.ability-name {
-    font-weight: bolder;
-}
-.ability-wrapper {
-    display: grid;
-    align-items: center;
-    grid-template-rows: auto auto;
-    background-color: rgb(223, 227, 235);
-    border-radius: 5px;
-    margin: 5px 0;
-    gap: 0 5px;
 }
 
 /* Stat bar Display */
@@ -123,29 +111,66 @@
     animation: fillStat 0.8s ease-out forwards;
 }
 
-@keyframes fillStat {
-    from {
-        width: 0%;
-    }
+.name {
+    font-weight: bolder;
+    overflow-wrap: break-word;
 }
+
+/* Ability Display */
+.ability-wrapper {
+    display: grid;
+    align-items: center;
+    grid-template-rows: auto auto;
+    background-color: rgb(223, 227, 235);
+    border-radius: 5px;
+    margin: 5px 0;
+    gap: 5px 5px;
+    padding: 10px 5px;
+}
+
+/* Move Display */
+.move-wrapper {
+    display: grid;
+    align-items: center;
+    grid-template-rows: auto min-content auto;
+    background-color: rgb(223, 227, 235);
+    border-radius: 5px;
+    margin: 5px 0;
+    gap: 5px 5px;
+    padding: 10px 5px;
+}
+
 
 /* Tablet & Desktop Width */
 @media (min-width: 768px) {
-    .pkmn-container {
+    .basic-data-container {
         display: grid;
-        grid-template-columns: 0.45fr 1fr;
+        grid-template-columns: max-content auto;
     }
 
     .pkmn-image {
-        width: 85%;
+        max-width: 200px;
     }
 
-    .ability-name {
+    .alt-forms-container {
+        max-width: 270px;
+    }
+
+    .name {
         text-align: center;
     }
 
+    /* Ability display */
     .ability-wrapper {
         display: grid;
         grid-template-columns: 15% auto;
+        gap: 0 5px;
+    }
+
+    /* Move display */
+    .move-wrapper {
+        display: grid;
+        grid-template-columns: 12% 100px  70px 70px 70px auto;
+        gap: 0 5px;
     }
 }

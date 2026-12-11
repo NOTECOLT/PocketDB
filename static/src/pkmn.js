@@ -1,4 +1,4 @@
-import { getTypeObject } from "./lookups.js";
+import { getTypeObject, getCategoryObject } from "./lookups.js";
 
 new Vue({
     el: '#vue-app',
@@ -12,6 +12,7 @@ new Vue({
         stats: null,
         type1: null,
         type2: null,
+        movesets: null,
 
         isLoading: false
     },
@@ -53,7 +54,9 @@ new Vue({
             this.type1 = getTypeObject(form.type1);
             this.type2 = getTypeObject(form.type2);
             
-            console.log(this.forms);
+            this.movesets = response.data[0].movesets;
+            console.log(this.movesets);
+
             this.isLoading = true;
         });
     },
@@ -75,11 +78,35 @@ new Vue({
         },
         onFormClick(form_id) {
             window.location.href = `/pkmn.html?species_id=${this.speciesId}&form_id=${form_id}`;
+        },
+        /**
+         * Wrapper method for getTypeObject to be used in html
+         * @param {int} type_id 
+         * @returns 
+         */
+        getTypeObject(type_id) {
+            return getTypeObject(type_id);
+        },
+        /**
+         * Wrapper method for getCategoryObject to be used in html
+         * @param {int} category_id 
+         * @returns 
+         */
+        getCategoryObject(category_id) {
+            return getCategoryObject(category_id);
         }
     },
     computed: {
         getBST() {
             return this.currentForm.hp + this.currentForm.attack + this.currentForm.defense + this.currentForm.sp_attack + this.currentForm.sp_defense + this.currentForm.speed;
-        }
+        },
+        /**
+         * Returns the current moveset based on the moveset_id in the current form
+         */
+        getCurrentMoveset() {
+            const moveset = this.movesets.find(moveset => moveset.id == this.currentForm.moveset_id);
+            console.log(moveset);
+            return moveset.moves;
+        },
     }
 });
