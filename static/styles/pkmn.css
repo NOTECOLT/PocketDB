@@ -85,7 +85,7 @@
     font-weight: 700;
 }
 
-.stat-wrapper {
+.stat {
     display: grid;
     grid-template-columns: 100px 25px auto;
     align-items: center;
@@ -94,6 +94,20 @@
 
 .stat-text, .stat-label {
     text-align: right;
+}
+
+.name {
+    font-weight: bolder;
+    overflow-wrap: break-word;
+}
+
+
+/* Stat Display */
+.stat-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
 }
 
 .stat-bar {
@@ -109,11 +123,6 @@
     border-radius: 2px;
 
     animation: fillStat 0.8s ease-out forwards;
-}
-
-.name {
-    font-weight: bolder;
-    overflow-wrap: break-word;
 }
 
 /* Ability Display */
@@ -187,5 +196,10 @@
         margin: 5px 0;
         gap: 5px 5px;
         align-items: center;
+    }
+
+    /* Stat display */
+    .stat-wrapper {
+        align-items: start;
     }
 }

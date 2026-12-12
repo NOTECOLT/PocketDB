@@ -37,7 +37,11 @@ const MOVE_CATEGORIES = [
     {label: "Status", bg:"#7a96b2ff", color: "black"}        // 2
 ]
 
-export const FORM_TYPES = [
+const REGULATIONS = [
+    {label: "M-A"}      // 0
+]
+
+const FORM_TYPES = [
     null,               // 0, default value
     "Mega Evolution"    // 1
-    ]
+]

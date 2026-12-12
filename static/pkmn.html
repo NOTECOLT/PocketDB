@@ -52,13 +52,13 @@
                         </div>
 
                         <!-- Stats -->
-                        <div class="info-box">
-                            <div class="stat-wrapper">
+                        <div class="info-box stat-wrapper">
+                            <div class="stat">
                                 <span class="stat-label bst">BST</span>
                                 <span class="stat-text bst"> {{ getBST }} </span>
                             </div>
                             <div v-for="stat in stats" :key="stat.label">
-                                <div class="stat-wrapper">
+                                <div class="stat">
                                     <span class="stat-label">{{ stat.label }}</span>
                                     <span class="stat-text">{{ stat.value }}</span> 
                                     <div class="stat-bar">
