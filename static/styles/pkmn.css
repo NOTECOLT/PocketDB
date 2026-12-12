@@ -101,13 +101,6 @@
     overflow-wrap: break-word;
 }
 
-.subtitle {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 5px;
-}
-
 .labelled-tags {
     display: flex;
     flex-direction: column;

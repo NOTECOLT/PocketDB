@@ -39,7 +39,7 @@
                         <!-- Nameplate -->
                         <div class="info-box">
                             <h1 class="pkmn-name">{{ currentForm.name }}</h1>
-                            <div class="subtitle">
+                            <div class="row row-align-center">
                                 <div>
                                     #{{ currentForm.species_id }} 
                                 </div>
@@ -94,50 +94,57 @@
                 <div>
                     <!-- Abilities -->
                     <div class="info-box">
-                        <h2>Abilities</h2>
-                        <div class="info-box ability-wrapper" v-for="ability in currentForm.abilities" :key="ability.id">
-                            <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
-                            <div><p style="font-weight: light;">{{ ability.description }}</p></div>
+                        <h2 class="header">Abilities</h2>
+                        <div class="display-list">
+                           <div class="info-box ability-wrapper" v-for="ability in currentForm.abilities" :key="ability.id">
+                                <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
+                                <div><p style="font-weight: light;">{{ ability.description }}</p></div>
+                            </div>                         
                         </div>
+
                     </div>
 
                     <!-- Moves -->
                     <div class="info-box">
-                        <h2>Moves</h2>
+                        <h2 class="header">Moves</h2>
                         <form>
                             <label for="search-moves-bar">Search Moves:</label>
                             <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
                         </form>
-                        <div class="info-box move-wrapper" v-for="move in moveList" :key="move.id">
-                            <div><p class="name">{{ move.name }}</p></div>
-                            <div class="move-stats">     
-                                <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
-                                            :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
-                                    {{ getTypeObject(move.type).label }}</span></p>
-                                    <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
-                                            :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
-                                    {{ getCategoryObject(move.category).label }}</span></p>
+                        <span class="note">(Showing {{ moveList.length }} Moves)</span>
+                        <div class="display-list">
+                            <div class="info-box move-wrapper" v-for="move in moveList" :key="move.id">
+                                <div><p class="name">{{ move.name }}</p></div>
+                                <div class="move-stats">     
+                                    <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
+                                                :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
+                                        {{ getTypeObject(move.type).label }}</span></p>
+                                        <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
+                                                :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
+                                        {{ getCategoryObject(move.category).label }}</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="note">Power</p>
+                                        <p v-if="move.power">
+                                            {{ move.power }}
+                                        </p>
+                                        <p v-else>&mdash;</p>
+                                    </div>
+                                    <div>
+                                        <p>{{ move.pp }} <span class="note">PP</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="note">Accuracy</p>
+                                        <p v-if="move.accuracy">
+                                            {{ move.accuracy }}%
+                                        </p>
+                                        <p v-else>&mdash;</p>                    
+                                    </div>
                                 </div>
-                                <div>
-                                    <p class="note">Power</p>
-                                    <p v-if="move.power">
-                                        {{ move.power }}
-                                    </p>
-                                    <p v-else>&mdash;</p>
-                                </div>
-                                <div>
-                                    <p>{{ move.pp }} <span class="note">PP</span></p>
-                                </div>
-                                <div>
-                                    <p class="note">Accuracy</p>
-                                    <p v-if="move.accuracy">
-                                        {{ move.accuracy }}%
-                                    </p>
-                                    <p v-else>&mdash;</p>                    
-                                </div>
+                                <div><p style="font-weight: light;">{{ move.description }}</p></div>
                             </div>
-                            <div><p style="font-weight: light;">{{ move.description }}</p></div>
                         </div>
+
                     </div>
                 </div>
             </div>
