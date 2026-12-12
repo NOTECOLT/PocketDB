@@ -1,8 +1,37 @@
 import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
 
+// Each sorting option also holds how each field should be sorted
+const SORT_OPTIONS = [
+    {id: 0, label: "Name", sortingRule: (a,b) => {
+        return -a.name.localeCompare(b.name);
+    }},
+    {id: 1, label: "Type", sortingRule: (a,b) => {
+        return -getTypeObject(a.type).label.localeCompare(getTypeObject(b.type).label);
+    }},
+    {id: 2, label: "Category", sortingRule: (a,b) => {
+        return -getCategoryObject(a.category).label.localeCompare(getCategoryObject(b.category).label);
+    }},
+    {id: 3, label: "Power", sortingRule: (a,b) => {
+        if (a.power == null || a.power == undefined) return -1;
+        return a.power - b.power;
+    }},
+    {id: 4, label: "PP", sortingRule: (a,b) => {
+        return a.pp - b.pp;
+    }},
+    {id: 5, label: "Accuracy", sortingRule: (a,b) => {
+        if (a.accuracy == null || a.accuracy == undefined) return -1;
+        return a.accuracy - b.accuracy;
+    }}
+]
+
 new Vue({
     el: '#vue-app',
     data: {
+        // Sorting Controls
+        sortOptions: SORT_OPTIONS,
+        selSortOption: 0,
+        sortMovesAsc: false,
+
         // Loaded from the URL
         speciesId: -1,
         formId: -1,
@@ -126,10 +155,16 @@ new Vue({
             const moveset = this.movesets.find(moveset => moveset.id == this.currentForm.moveset_id);
             let moveList = moveset.moves;
 
+            // Apply Search Term
             moveList = moveList.filter(move => {
                 return regex.test(move.name);
             });
 
+            // Sort Moves (Always sort last)
+            moveList = (this.sortMovesAsc) ? moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(a,b))
+                : moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(b,a));
+            
+            console.log(this.selSortOption);
             console.log(moveList);
 
             return moveList;

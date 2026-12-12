@@ -110,7 +110,14 @@
                         <form>
                             <label for="search-moves-bar">Search Moves:</label>
                             <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                            <label for="sort-moves-dropdown">Sort Moves:</label>
+                            <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
+                                <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
+                            </select>
+                            <label for="sort-asc-cb">Sort Ascending:</label>
+                            <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
                         </form>
+                        <br>
                         <span class="note">(Showing {{ moveList.length }} Moves)</span>
                         <div class="display-list">
                             <div class="info-box move-wrapper" v-for="move in moveList" :key="move.id">
