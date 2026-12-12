@@ -39,16 +39,30 @@
                         <!-- Nameplate -->
                         <div class="info-box">
                             <h1 class="pkmn-name">{{ currentForm.name }}</h1>
-                            <p>
-                                #{{ currentForm.species_id }} &middot;
-                                <span class="type-label" 
-                                        :style="{ color: type1.color, backgroundColor: type1.bg }">
-                                    {{ type1.label }}</span>
-                                <span class="type-label" 
-                                        v-if="type2 != null" 
-                                        :style="{ color: type2.color,backgroundColor: type2.bg }">
-                                    {{ type2.label }}</span> 
-                            </p>
+                            <div class="subtitle">
+                                <div>
+                                    #{{ currentForm.species_id }} 
+                                </div>
+                                &middot;
+                                <div>
+                                    <span class="type-label" 
+                                            :style="{ color: type1.color, backgroundColor: type1.bg }">
+                                        {{ type1.label }}</span>
+                                    <span class="type-label" 
+                                            v-if="type2 != null" 
+                                            :style="{ color: type2.color,backgroundColor: type2.bg }">
+                                        {{ type2.label }}</span> 
+                                </div>
+                                &middot;
+                                <div class="labelled-tags">
+                                    <span class="note">Regulations</span>
+                                    <div class="regulation-list">
+                                        <span class="regulation-label" 
+                                                v-for="regulation in currentForm.regulations" keys="regulation" >
+                                            {{ getRegulationLabel(regulation) }}</span> 
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Stats -->

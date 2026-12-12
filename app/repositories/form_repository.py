@@ -4,7 +4,7 @@ from app.config import DATABASE_URL
 from app.utils import column_exists
 
 SELECT_FORMS_QUERY = """
-SELECT 
+SELECT
     f.id,
     f.species_id,
     f.name,
@@ -19,23 +19,26 @@ SELECT
     f.sp_defense,
     f.speed,
     f.moveset_id,
-    json_group_array(
-        json_object(
-            'id', a.id,
-            'name', a.name,
-            'description', a.description,
-            'is_hidden', fa.is_hidden
+    (
+        SELECT json_group_array(
+            json_object(
+                'id', a.id,
+                'name', a.name,
+                'description', a.description,
+                'is_hidden', fa.is_hidden
+            )
         )
-    ) FILTER (WHERE a.id IS NOT NULL) AS abilities
-FROM 
-    forms f
-LEFT JOIN form_abilities fa
-    ON f.id = fa.form_id
-LEFT JOIN abilities a
-    ON fa.ability_id = a.id
-WHERE
-    species_id=?
-GROUP BY f.id;
+        FROM form_abilities fa
+        JOIN abilities a ON fa.ability_id = a.id
+        WHERE fa.form_id = f.id
+    ) AS abilities,
+    (
+        SELECT json_group_array(r.regulation_id)
+        FROM regulations r
+        WHERE r.form_id = f.id
+    ) AS regulations
+FROM forms f
+WHERE f.species_id=?;
 """
 
 def get_select_all_thumbs_query(cursor: sqlite3.Cursor, filter_options: dict) -> str:

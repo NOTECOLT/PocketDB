@@ -35,6 +35,15 @@ body {
     font-family: 'Montserrat';
 }
 
+h1, h2 {
+    font-family: 'OPTIFuturaDemiBold';
+    margin: 5px;
+}
+
+h1, h2, p {
+    text-align: center;
+}
+
 .note {
     font-weight: lighter;
     font-size: smaller;
@@ -91,33 +100,27 @@ body {
     animation-fill-mode: backwards;
 }
 
-h1, h2 {
-    font-family: 'OPTIFuturaDemiBold';
-    margin: 5px;
-}
-
-h1, h2, p {
-    text-align: center;
-}
-
-.type-label {
-    width: 60px;
+.regulation-label, .type-label, .category-label {
     display: inline-block;
     padding: 1px 8px;
     margin: 2px;
     border-radius: 5px;
     font-size: small;
     text-align: center;
+    height: min-content;
 }
 
+.regulation-label {
+    width: 30px;
+    color: white;
+    background-color: grey;
+}
+
+.type-label { 
+    width: 60px;
+}
 .category-label {
     width: 60px;
-    display: inline-block;
-    padding: 1px 8px;
-    margin: 2px;
-    border-radius: 5px;
-    font-size: small;
-    text-align: center;
     border: 1px solid black;
 }
 

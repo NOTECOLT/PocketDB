@@ -4,8 +4,13 @@ export function getTypeObject(type_id) {
 }
 
 export function getCategoryObject(category_id) {
-       if (category_id == null || category_id == undefined) return null;
+    if (category_id == null || category_id == undefined) return null;
     return MOVE_CATEGORIES[category_id]; 
+}
+
+export function getRegulationLabel(regulation_id) {
+    if (regulation_id == null || regulation_id == undefined) return null;
+    return REGULATIONS[regulation_id].label; 
 }
 
 const TYPES = [
@@ -38,7 +43,10 @@ const MOVE_CATEGORIES = [
 ]
 
 const REGULATIONS = [
-    {label: "M-A"}      // 0
+    {label: "M-A"},         // 0
+    {label: "M-B"},         // 1
+    {label: "M-C"},         // 2
+    {label: "M-D"},         // 3
 ]
 
 const FORM_TYPES = [

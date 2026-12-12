@@ -39,11 +39,12 @@ def row_to_form(row: sqlite3.Row) -> Form:
 
     abilities_json = json.loads(row["abilities"] or "[]")
     abilities = sorted([*map(json_to_ability, abilities_json)], key=lambda ability: ability.is_hidden)
+    regulations_json = json.loads(row["regulations"] or "[]")
 
     form = Form(id=row["id"], species_id=row["species_id"], name=row["name"], img_url=row["img_url"], 
                 form_type=row["form_type"], type1=row["type1"], type2=row["type2"],
                 hp=row["hp"],attack=row["attack"],defense=row["defense"],sp_attack=row["sp_attack"],
-                sp_defense=row["sp_defense"],speed=row["speed"], abilities=abilities, moveset_id=row["moveset_id"])
+                sp_defense=row["sp_defense"],speed=row["speed"], abilities=abilities, moveset_id=row["moveset_id"], regulations=regulations_json)
     
     return form
 

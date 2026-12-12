@@ -4,7 +4,7 @@ from app.models.ability import Ability
 class Form:
     def __init__(self, id: int, species_id: int, name: str, img_url: str, form_type: int, type1: int, type2: int,
                  hp: int, attack: int, defense: int, sp_attack: int, sp_defense: int, speed: int, abilities: list[Ability],
-                 moveset_id: int):  
+                 moveset_id: int, regulations: list[int]):  
         self.id = id
         self.species_id = species_id
         self.name = name
@@ -20,6 +20,7 @@ class Form:
         self.speed = speed
         self.abilities = abilities
         self.moveset_id = moveset_id
+        self.regulations = regulations
 
     def get_json(self):
         """

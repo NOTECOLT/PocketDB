@@ -1,4 +1,4 @@
-import { getTypeObject, getCategoryObject } from "./lookups.js";
+import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
 
 new Vue({
     el: '#vue-app',
@@ -55,7 +55,7 @@ new Vue({
             this.type2 = getTypeObject(form.type2);
             
             this.movesets = response.data[0].movesets;
-            console.log(this.movesets);
+            console.log(this.currentForm);
 
             this.isLoading = true;
         });
@@ -94,6 +94,14 @@ new Vue({
          */
         getCategoryObject(category_id) {
             return getCategoryObject(category_id);
+        },
+        /**
+         * Wrapper method for getRegulationLabel to be used in html
+         * @param {int} regulation_id 
+         * @returns 
+         */
+        getRegulationLabel(regulation_id) {
+            return getRegulationLabel(regulation_id);
         }
     },
     computed: {
@@ -105,7 +113,6 @@ new Vue({
          */
         getCurrentMoveset() {
             const moveset = this.movesets.find(moveset => moveset.id == this.currentForm.moveset_id);
-            console.log(moveset);
             return moveset.moves;
         },
     }
