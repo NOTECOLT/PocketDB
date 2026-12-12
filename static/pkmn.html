@@ -12,8 +12,8 @@
 
         <div id="vue-app" v-cloak>
             <div v-if="currentForm">
-
                 <div class="basic-data-container">
+
                     <!-- Image Display -->
                     <div class="images-container">
 
@@ -90,10 +90,8 @@
 
      
                 
-                <!-- Main Data -->
+                <!-- Ability & Move Data -->
                 <div>
-
-
                     <!-- Abilities -->
                     <div class="info-box">
                         <h2>Abilities</h2>
@@ -106,7 +104,11 @@
                     <!-- Moves -->
                     <div class="info-box">
                         <h2>Moves</h2>
-                        <div class="info-box move-wrapper" v-for="move in getCurrentMoveset" :key="move.id">
+                        <form>
+                            <label for="search-moves-bar">Search Moves:</label>
+                            <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                        </form>
+                        <div class="info-box move-wrapper" v-for="move in moveList" :key="move.id">
                             <div><p class="name">{{ move.name }}</p></div>
                             <div class="move-stats">     
                                 <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 

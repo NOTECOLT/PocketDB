@@ -3,10 +3,11 @@ import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.
 new Vue({
     el: '#vue-app',
     data: {
+        // Loaded from the URL
         speciesId: -1,
         formId: -1,
 
-        // following is loaded from /all/${speciesId} endpoint
+        // Loaded from /all/${speciesId} endpoint
         forms: null,
         currentForm: null,
         stats: null,
@@ -14,7 +15,10 @@ new Vue({
         type2: null,
         movesets: null,
 
-        isLoading: false
+        isLoading: false,
+
+        // Move Controls Form (Search & Filter)
+        searchMovesTerm: '',
     },
     mounted() {
         const urlParams = new URLSearchParams(window.location.search)
@@ -105,15 +109,30 @@ new Vue({
         }
     },
     computed: {
+        /**
+         * @returns Sum total of every stat number
+         */
         getBST() {
-            return this.currentForm.hp + this.currentForm.attack + this.currentForm.defense + this.currentForm.sp_attack + this.currentForm.sp_defense + this.currentForm.speed;
+            return this.stats.reduce((bst, stat) => bst += stat.value, 0);
         },
         /**
          * Returns the current moveset based on the moveset_id in the current form
+         * 
+         * Also applies search & filter controls
          */
-        getCurrentMoveset() {
+        moveList() {
+            const regex = new RegExp(this.searchMovesTerm, 'i');
+
             const moveset = this.movesets.find(moveset => moveset.id == this.currentForm.moveset_id);
-            return moveset.moves;
+            let moveList = moveset.moves;
+
+            moveList = moveList.filter(move => {
+                return regex.test(move.name);
+            });
+
+            console.log(moveList);
+
+            return moveList;
         },
     }
 });

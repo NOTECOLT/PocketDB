@@ -16,14 +16,14 @@ new Vue({
         }
     },
     computed: {
-        searchPkmn() {
+        pkmnList() {
             const regex = new RegExp(this.searchPkmnTerm, 'i');
-            let searchedPkmn = this.pkmn;
+            let pkmnList = this.pkmn;
 
             // remove all alt forms
             if (!this.showAltForms) {
                 const uniqueSpecies = new Set();
-                searchedPkmn = searchedPkmn.filter(form => {
+                pkmnList = pkmnList.filter(form => {
                     if (uniqueSpecies.has(form.species_id)) {
                         return false;
                     }
@@ -32,12 +32,13 @@ new Vue({
                     return true;
                 })
             }
-            searchedPkmn = searchedPkmn.filter(pkmn => {
+
+            // apply search
+            pkmnList = pkmnList.filter(pkmn => {
                 return regex.test(pkmn.name);
             })
             
-            console.log(searchedPkmn);
-            return searchedPkmn;
+            return pkmnList;
         }
     }
 });

@@ -18,7 +18,7 @@
             </form>
 
             <div id="main-grid" class="display-grid">
-                <div v-for="pkmn in searchPkmn" :key="pkmn.set_id_number">
+                <div v-for="pkmn in pkmnList" :key="pkmn.set_id_number">
                     <div class="grid-cell-wrapper">
                         <div class="grid-pkmn-box">
                             <span class="dex-number">#{{ pkmn.species_id }}</span>
