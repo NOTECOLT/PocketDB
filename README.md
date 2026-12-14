@@ -2,7 +2,7 @@
 
 ## Running
 
-Everything runs in the frontend. To run locally just change directory to `static\` and run:
+Everything runs in the frontend. To run locally just change directory to `docs\` and run:
 
 ```
 python -m http.server 8000
