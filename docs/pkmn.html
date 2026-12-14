@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PocketDB</title>
+        <link rel="stylesheet" href="./styles/global.css">
+        <link rel="stylesheet" href="./styles/pkmn.css">
+    </head>
+    <body>
+        <header></header>
+
+        <div id="vue-app" v-cloak>
+            <div v-if="currentForm">
+                <div class="basic-data-container">
+
+                    <!-- Image Display -->
+                    <div class="images-container">
+
+
+                        <!-- Main Pokemon Image -->
+                        <div class="sprite-container">
+                            <img class="pkmn-image fade-in-up" :src="currentForm.img_url">
+                        </div> 
+            
+                        <!-- Alternate Forms -->
+                        <div v-if="forms.length > 1" class="alt-forms-container">
+                            <div v-for="form in forms">
+                                <div>
+                                    <img class="alt-form-image fade-in-up" :src="form.img_url" v-on:click="onFormClick(form.id)">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Basic Data -->
+                    <div>
+                        <!-- Nameplate -->
+                        <div class="info-box">
+                            <h1 class="pkmn-name">{{ currentForm.name }}</h1>
+                            <div class="row row-align-center">
+                                <div>
+                                    #{{ currentForm.species_id }} 
+                                </div>
+                                &middot;
+                                <div>
+                                    <span class="type-label" 
+                                            :style="{ color: type1.color, backgroundColor: type1.bg }">
+                                        {{ type1.label }}</span>
+                                    <span class="type-label" 
+                                            v-if="type2 != null" 
+                                            :style="{ color: type2.color,backgroundColor: type2.bg }">
+                                        {{ type2.label }}</span> 
+                                </div>
+                                &middot;
+                                <div class="labelled-tags">
+                                    <span class="note">Regulations</span>
+                                    <div class="regulation-list">
+                                        <span class="regulation-label" 
+                                                v-for="regulation in currentForm.regulations" keys="regulation" >
+                                            {{ getRegulationLabel(regulation) }}</span> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="info-box stat-wrapper">
+                            <div class="stat">
+                                <span class="stat-label bst">BST</span>
+                                <span class="stat-text bst"> {{ getBST }} </span>
+                            </div>
+                            <div v-for="stat in stats" :key="stat.label">
+                                <div class="stat">
+                                    <span class="stat-label">{{ stat.label }}</span>
+                                    <span class="stat-text">{{ stat.value }}</span> 
+                                    <div class="stat-bar">
+                                        <div class="stat-fill"
+                                        :style="{ width: (stat.value / 255 * 100) + '%',
+                                                backgroundColor: getProgressColor(stat.value / 255)
+                                                } "></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+     
+                
+                <!-- Ability & Move Data -->
+                <div>
+                    <!-- Abilities -->
+                    <div class="info-box">
+                        <h2 class="header">Abilities</h2>
+                        <div class="display-list">
+                           <div class="info-box ability-wrapper fade-in-up" v-for="ability in currentForm.abilities" :key="ability.id">
+                                <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
+                                <div><p style="font-weight: light;">{{ ability.description }}</p></div>
+                            </div>                         
+                        </div>
+
+                    </div>
+
+                    <!-- Moves -->
+                    <div class="info-box">
+                        <h2 class="header">Moves</h2>
+                        <form>
+                            <label for="search-moves-bar">Search Moves:</label>
+                            <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                            <label for="sort-moves-dropdown">Sort Moves:</label>
+                            <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
+                                <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
+                            </select>
+                            <label for="sort-asc-cb">Sort Ascending:</label>
+                            <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
+                        </form>
+                        <br>
+                        <span class="note">(Showing {{ moveList.length }} Moves)</span>
+                        <div class="display-list">
+                            <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
+                                <div><p class="name">{{ move.name }}</p></div>
+                                <div class="move-stats">     
+                                    <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
+                                                :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
+                                        {{ getTypeObject(move.type).label }}</span></p>
+                                        <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
+                                                :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
+                                        {{ getCategoryObject(move.category).label }}</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="note">Power</p>
+                                        <p v-if="move.power">
+                                            {{ move.power }}
+                                        </p>
+                                        <p v-else>&mdash;</p>
+                                    </div>
+                                    <div>
+                                        <p>{{ move.pp }} <span class="note">PP</span></p>
+                                    </div>
+                                    <div>
+                                        <p class="note">Accuracy</p>
+                                        <p v-if="move.accuracy">
+                                            {{ move.accuracy }}%
+                                        </p>
+                                        <p v-else>&mdash;</p>                    
+                                    </div>
+                                </div>
+                                <div><p style="font-weight: light;">{{ move.description }}</p></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
+        <script src="src/header.js"></script>
+        <script type="module" src="src/pkmn.js"></script>
+    </body>
+</html>

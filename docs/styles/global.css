@@ -1,0 +1,146 @@
+@font-face {
+    font-family: 'InterExtraBold';
+    src: url('../assets/fonts/Inter/Inter_28pt-ExtraBold.ttf');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter/Inter_18pt-Light.ttf');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter/Inter_28pt-Bold.ttf');
+    font-weight: bold;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px); /* Starts slightly below its final position */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0); /* Ends in its final position */
+  }
+}
+
+[v-cloak] {
+  display: none;
+}
+
+
+.fade-in-up {
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
+.title-link {
+    text-decoration: none;
+    color: black;
+}
+
+body {
+    margin: 20px 5px;
+    font-family: 'Inter';
+}
+
+h1, h2 {
+    font-family: 'InterExtraBold';
+    margin: 5px;
+}
+
+h1, h2, p {
+    text-align: center;
+}
+
+.note {
+    font-weight: lighter;
+    font-size: smaller;
+    color: rgb(73, 73, 73);
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 5px;
+}
+
+.row-align-center {
+    align-items: center;
+}
+
+.header {
+    align-items: baseline;
+    justify-content: center;
+}
+
+.display-list {
+    border-radius: 5px;
+    border: 1px solid rgb(223, 227, 235);
+    padding: 10px 20px;
+}
+
+/* Labels */
+
+.regulation-label, .type-label, .category-label {
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 2px;
+    border-radius: 5px;
+    font-size: small;
+    text-align: center;
+    height: min-content;
+}
+
+.regulation-label {
+    width: 30px;
+    color: white;
+    background-color: grey;
+}
+
+.type-label { 
+    width: 60px;
+}
+
+.category-label {
+    width: 60px;
+    border: 1px solid black;
+}
+
+/* Tablet Width */
+@media (min-width: 768px) {
+    body {
+        margin: 20px 10%;
+    }
+
+    h1, h2, p {
+        text-align: left;
+    }
+
+    .display-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }   
+
+    .header {
+        justify-content: left;
+    }
+
+    .row {
+        justify-content: left;
+    }
+}
+
+/* Desktop Width */
+@media (min-width: 1024px) {
+    .display-grid {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+    }   
+}
