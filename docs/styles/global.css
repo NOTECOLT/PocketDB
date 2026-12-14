@@ -113,6 +113,23 @@ h1, h2, p {
     border: 1px solid black;
 }
 
+header,
+footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    text-align: center;
+}
+
+header h1,
+header p,
+footer p {
+    margin: 0;
+}
+
+
 /* Tablet Width */
 @media (min-width: 768px) {
     body {
@@ -123,24 +140,18 @@ h1, h2, p {
         text-align: left;
     }
 
-    .display-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-    }   
-
-    .header {
-        justify-content: left;
-    }
-
     .row {
         justify-content: left;
     }
-}
 
-/* Desktop Width */
-@media (min-width: 1024px) {
-    .display-grid {
-        display: grid;
-        grid-template-columns: repeat(8, 1fr);
-    }   
+    header,
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    header {
+        align-items: last baseline;
+    }
 }
