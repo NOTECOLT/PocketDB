@@ -1,13 +1,19 @@
 @font-face {
-    font-family: 'OPTIFuturaDemiBold';
-    src: url('../assets/fonts/OPTIFuturaDemiBold.otf');
+    font-family: 'InterExtraBold';
+    src: url('../assets/fonts/Inter/Inter_28pt-ExtraBold.ttf');
     font-weight: normal;
 }
 
 @font-face {
-    font-family: 'Montserrat';
-    src: url('../assets/fonts/Monsterrat/Montserrat-Regular.ttf');
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter/Inter_18pt-Light.ttf');
     font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter/Inter_28pt-Bold.ttf');
+    font-weight: bold;
 }
 
 @keyframes fadeInUp {
@@ -25,6 +31,14 @@
   display: none;
 }
 
+
+.fade-in-up {
+    animation-name: fadeInUp;
+    animation-duration: 0.5s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: backwards;
+}
+
 .title-link {
     text-decoration: none;
     color: black;
@@ -32,11 +46,11 @@
 
 body {
     margin: 20px 5px;
-    font-family: 'Montserrat';
+    font-family: 'Inter';
 }
 
 h1, h2 {
-    font-family: 'OPTIFuturaDemiBold';
+    font-family: 'InterExtraBold';
     margin: 5px;
 }
 

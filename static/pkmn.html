@@ -20,14 +20,14 @@
 
                         <!-- Main Pokemon Image -->
                         <div class="sprite-container">
-                            <img class="pkmn-image" :src="currentForm.img_url">
+                            <img class="pkmn-image fade-in-up" :src="currentForm.img_url">
                         </div> 
             
                         <!-- Alternate Forms -->
                         <div v-if="forms.length > 1" class="alt-forms-container">
                             <div v-for="form in forms">
-                                <div class="sprite-container">
-                                    <img class="alt-form-image" :src="form.img_url" v-on:click="onFormClick(form.id)">
+                                <div>
+                                    <img class="alt-form-image fade-in-up" :src="form.img_url" v-on:click="onFormClick(form.id)">
                                 </div>
                             </div>
                         </div>
@@ -96,7 +96,7 @@
                     <div class="info-box">
                         <h2 class="header">Abilities</h2>
                         <div class="display-list">
-                           <div class="info-box ability-wrapper" v-for="ability in currentForm.abilities" :key="ability.id">
+                           <div class="info-box ability-wrapper fade-in-up" v-for="ability in currentForm.abilities" :key="ability.id">
                                 <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
                                 <div><p style="font-weight: light;">{{ ability.description }}</p></div>
                             </div>                         
@@ -120,7 +120,7 @@
                         <br>
                         <span class="note">(Showing {{ moveList.length }} Moves)</span>
                         <div class="display-list">
-                            <div class="info-box move-wrapper" v-for="move in moveList" :key="move.id">
+                            <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
                                 <div><p class="name">{{ move.name }}</p></div>
                                 <div class="move-stats">     
                                     <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 

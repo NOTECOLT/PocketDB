@@ -17,11 +17,6 @@
     gap: 10px;
     justify-content: center;
     place-items: center;
-
-    animation-name: fadeInUp;
-    animation-duration: 0.5s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards;
 }
 
 .alt-forms-container > div {
@@ -45,7 +40,11 @@
     background-color: rgb(223, 227, 235);
 }
 
-.sprite-container {
+.sprite-container { 
+    background-color: rgb(223, 227, 235);
+    padding: 10px;
+    border-radius: 10px;
+
     text-align: center;
     height: max-content
 }
@@ -56,23 +55,10 @@
 
 .pkmn-image {
     width: 60vw;
-    background-color: rgb(223, 227, 235);
-    padding: 10px;
-    border-radius: 10px;
-
-    animation-name: fadeInUp;
-    animation-duration: 0.5s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards;
 }
 
 .info-box {
     padding: 5px;
-
-    animation-name: fadeInUp;
-    animation-duration: 0.5s;
-    animation-timing-function: ease-out;
-    animation-fill-mode: backwards;
 }
 
 .info-box p {
