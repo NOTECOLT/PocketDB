@@ -1,3 +1,5 @@
+import { getDatabase, query } from "./db.js";
+import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
 
 // Each move sorting option also holds how each field should be sorted
@@ -42,7 +44,7 @@ new Vue({
         stats: null,
         type1: null,
         type2: null,
-        movesets: null,
+        moveset: null,
 
         isLoading: false,
 
@@ -59,15 +61,17 @@ new Vue({
             window.location.href = '/index.html';
         }
 
-        // Loads data from webserver
-        axios.get(`/all/${this.speciesId}`).then(response => {
-            this.forms = response.data[0].forms;
-
+        // Loads data
+        let db = getDatabase();
+        
+        db.then(db => {
+            this.forms = query(db, QUERY_FORMS, [this.speciesId]);
+            
             var form;
             if (this.formId == undefined || this.formId == null) {
                 form = this.forms[0];
             } else {
-                form = this.forms.find(form => form.id == this.formId)
+                form = this.forms.find(form => form.id == this.formId);
             }
 
             // if form is invalid or absent, default to first form
@@ -75,7 +79,15 @@ new Vue({
                 form = this.forms[0];
             }
 
+            this.forms.forEach(form => {
+                form.img_url = `./assets/img/pkmn/${form.img_url}`;
+            });
+
             this.currentForm = form;
+            
+            this.currentForm.abilities = JSON.parse(this.currentForm.abilities);
+            this.currentForm.regulations = JSON.parse(this.currentForm.regulations);
+
             this.stats = [
                 {label: "HP", value: form.hp},
                 {label: "Attack", value: form.attack},
@@ -87,10 +99,8 @@ new Vue({
             this.type1 = getTypeObject(form.type1);
             this.type2 = getTypeObject(form.type2);
             
-            this.movesets = response.data[0].movesets;
-            console.log(this.currentForm);
-
-            this.isLoading = true;
+            this.moveset = query(db, QUERY_MOVESET, [form.moveset_id]);
+            this.isLoading = true;  
         });
     },
     methods: {
@@ -152,8 +162,7 @@ new Vue({
         moveList() {
             const regex = new RegExp(this.searchMovesTerm, 'i');
 
-            const moveset = this.movesets.find(moveset => moveset.id == this.currentForm.moveset_id);
-            let moveList = moveset.moves;
+            let moveList = this.moveset;
 
             // Apply Search Term
             moveList = moveList.filter(move => {
@@ -163,9 +172,6 @@ new Vue({
             // Sort Moves (Always sort last)
             moveList = (this.sortMovesAsc) ? moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(a,b))
                 : moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(b,a));
-            
-            console.log(this.selSortOption);
-            console.log(moveList);
 
             return moveList;
         },

@@ -1,3 +1,6 @@
+import { getDatabase, query } from "./db.js";
+import { QUERY_THUMBNAILS } from "./queries.js";
+
 new Vue({
     el: '#vue-app',
     data: {
@@ -6,8 +9,17 @@ new Vue({
         showAltForms: true
     },
     mounted() {
-        axios.get('/all').then(response => {
-            this.pkmn = response.data;
+        let db = getDatabase();
+        db.then(db => {
+            // load all pokemon
+            this.pkmn = query(db, QUERY_THUMBNAILS);
+            
+            // fix img url to proper path
+            this.pkmn.forEach(pkmn => {
+                pkmn.img_url = `./assets/img/pkmn/${pkmn.img_url}`;
+            });
+
+            console.log(`Loaded ${this.pkmn.length} pokemon.`);
         });
     },
     methods: {
