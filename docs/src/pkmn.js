@@ -58,7 +58,7 @@ new Vue({
 
         // if species is invalid
         if (this.speciesId == null) {
-            window.location.href = '/index.html';
+            window.location.href = './index.html';
         }
 
         // Loads data
@@ -120,7 +120,7 @@ new Vue({
             return `hsl(${hue}, 100%, 45%)`;
         },
         onFormClick(form_id) {
-            window.location.href = `/pkmn.html?species_id=${this.speciesId}&form_id=${form_id}`;
+            window.location.href = `./pkmn.html?species_id=${this.speciesId}&form_id=${form_id}`;
         },
         /**
          * Wrapper method for getTypeObject to be used in html
