@@ -1,6 +1,6 @@
 import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
 
-// Each sorting option also holds how each field should be sorted
+// Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
     {id: 0, label: "Name", sortingRule: (a,b) => {
         return -a.name.localeCompare(b.name);
