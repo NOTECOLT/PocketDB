@@ -24,7 +24,7 @@ new Vue({
     },
     methods: {
         onPkmnClick(species_id, form_id) {
-            window.location.href = `/pkmn.html?species_id=${species_id}&form_id=${form_id}`;
+            window.location.href = `./pkmn.html?species_id=${species_id}&form_id=${form_id}`;
         }
     },
     computed: {
