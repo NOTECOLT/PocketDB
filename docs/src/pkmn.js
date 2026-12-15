@@ -1,6 +1,7 @@
 import { getDatabase, query } from "./db.js";
 import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
+import "./components/type-chip.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [

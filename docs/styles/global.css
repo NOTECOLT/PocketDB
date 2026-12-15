@@ -88,7 +88,7 @@ h1, h2, p {
 
 /* Labels */
 
-.regulation-label, .type-label, .category-label {
+.regulation-label, .type-chip, .category-label {
     display: inline-block;
     padding: 1px 8px;
     margin: 2px;
@@ -104,7 +104,7 @@ h1, h2, p {
     background-color: grey;
 }
 
-.type-label { 
+.type-chip { 
     width: 60px;
 }
 

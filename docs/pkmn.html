@@ -45,13 +45,8 @@
                                 </div>
                                 &middot;
                                 <div>
-                                    <span class="type-label" 
-                                            :style="{ color: type1.color, backgroundColor: type1.bg }">
-                                        {{ type1.label }}</span>
-                                    <span class="type-label" 
-                                            v-if="type2 != null" 
-                                            :style="{ color: type2.color,backgroundColor: type2.bg }">
-                                        {{ type2.label }}</span> 
+                                    <type-chip :type="type1"></type-chip>
+                                    <type-chip :type="type2" v-if="type2 != null"></type-chip>
                                 </div>
                                 &middot;
                                 <div class="labelled-tags">
@@ -123,9 +118,8 @@
                             <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
                                 <div><p class="name">{{ move.name }}</p></div>
                                 <div class="move-stats">     
-                                    <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
-                                                :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
-                                        {{ getTypeObject(move.type).label }}</span></p>
+                                    <div><p style="text-align: center; margin: 5px 0;">
+                                        <type-chip :type="move.type"></type-chip></p>
                                         <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
                                                 :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
                                         {{ getCategoryObject(move.category).label }}</span></p>
