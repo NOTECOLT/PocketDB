@@ -86,6 +86,11 @@ new Vue({
             this.currentForm = form;
             
             this.currentForm.abilities = JSON.parse(this.currentForm.abilities);
+            this.currentForm.abilities.forEach(ability => {
+                ability.is_hidden = (ability.is_hidden != null && ability.is_hidden != undefined);
+            });
+            this.currentForm.abilities.sort((a, b) => a.is_hidden - b.is_hidden);
+
             this.currentForm.regulations = JSON.parse(this.currentForm.regulations);
 
             this.stats = [
