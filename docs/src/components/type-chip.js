@@ -1,5 +1,7 @@
 import { getTypeObject } from "../lookups.js";
 
+/* Chip that Displays Type */
+
 Vue.component("type-chip", {
     props: ["type"],
     computed: {

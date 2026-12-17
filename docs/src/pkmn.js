@@ -1,7 +1,8 @@
 import { getDatabase, query } from "./db.js";
 import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
-import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
+import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
 import "./components/type-chip.js";
+import "./components/filter-chip.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -30,10 +31,17 @@ const SORT_OPTIONS = [
 new Vue({
     el: '#vue-app',
     data: {
-        // Sorting Controls
+        // Sorting Controls for Moves
         sortOptions: SORT_OPTIONS,
         selSortOption: 0,
         sortMovesAsc: false,
+        
+        typeFilters: [],
+        selTypeFilter: "-1",
+        appliedTypeFilters: [],
+
+        selCategoryFilter: "-1",
+        appliedCategoryFilters: [],
 
         // Loaded from the URL
         speciesId: -1,
@@ -102,10 +110,15 @@ new Vue({
                 {label: "Sp.Defense", value: form.sp_defense},
                 {label: "Speed", value: form.speed},
             ]
-            this.type1 = getTypeObject(form.type1);
-            this.type2 = getTypeObject(form.type2);
+            this.type1 = form.type1;
+            if (form.type2 != null) 
+                this.type2 = form.type2;
             
             this.moveset = query(db, QUERY_MOVESET, [form.moveset_id]);
+
+            // get list of unique types in movelist
+            this.typeFilters = [...new Set(this.moveset.map(move => move.type))]
+                .map(type => getTypeObject(type));
             this.isLoading = true;  
         });
     },
@@ -151,9 +164,34 @@ new Vue({
          */
         getRegulationLabel(regulation_id) {
             return getRegulationLabel(regulation_id);
-        }
+        },
+
+        /* Type Filter */
+        addTypeFilter() {
+            this.appliedTypeFilters.push(this.selTypeFilter);
+            this.selTypeFilter = "-1";
+        },
+        removeTypeFilter(removedType) {
+            this.appliedTypeFilters = this.appliedTypeFilters.filter(type => type != removedType);
+        },
+
+        /* Category Filter */
+        addCategoryFilter() {
+            this.appliedCategoryFilters.push(this.selCategoryFilter);
+            this.selCategoryFilter = "-1";
+        },
+        removeCategoryFilter(removedCategory) {
+            this.appliedCategoryFilters = this.appliedCategoryFilters.filter(category => category != removedCategory);
+        },
     },
     computed: {
+        getAvailableTypeFilters() {
+            return this.typeFilters.filter(type => !this.appliedTypeFilters.includes(type.id));
+        },
+        getAvailableCategoryFilters() {
+            return MOVE_CATEGORIES;
+        },
+
         /**
          * @returns Sum total of every stat number
          */
@@ -174,6 +212,20 @@ new Vue({
             moveList = moveList.filter(move => {
                 return regex.test(move.name);
             });
+
+            // Apply Type Filter
+            if (this.appliedTypeFilters.length > 0) {
+                moveList = moveList.filter(move => {
+                    return this.appliedTypeFilters.includes(move.type);
+                })
+            }
+
+            // Apply Category Filter
+            if (this.appliedCategoryFilters.length > 0) {
+                moveList = moveList.filter(move => {
+                    return this.appliedCategoryFilters.includes(move.category);
+                })      
+            }
 
             // Sort Moves (Always sort last)
             moveList = (this.sortMovesAsc) ? moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(a,b))

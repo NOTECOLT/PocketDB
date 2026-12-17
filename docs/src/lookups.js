@@ -36,10 +36,10 @@ const TYPES = [
     {label: "???", bg:"#395d60ff", color: "white", id: 19}          // 19
     ]
 
-const MOVE_CATEGORIES = [
-    {label: "Physical", bg: "#e97b52", color: "black"},      // 0
-    {label: "Special", bg: "#c9a76b", color: "black"},       // 1
-    {label: "Status", bg:"#7a96b2ff", color: "black"}        // 2
+export const MOVE_CATEGORIES = [
+    {label: "Physical", bg: "#e97b52", color: "black", id: 0},      // 0
+    {label: "Special", bg: "#c9a76b", color: "black", id: 1},       // 1
+    {label: "Status", bg:"#7a96b2ff", color: "black", id: 2}        // 2
 ]
 
 const REGULATIONS = [

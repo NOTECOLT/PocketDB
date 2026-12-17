@@ -52,7 +52,7 @@
                                 <div class="labelled-tags">
                                     <span class="note">Regulations</span>
                                     <div class="regulation-list">
-                                        <span class="regulation-label" 
+                                        <span class="regulation-chip" 
                                                 v-for="regulation in currentForm.regulations" keys="regulation" >
                                             {{ getRegulationLabel(regulation) }}</span> 
                                     </div>
@@ -103,14 +103,54 @@
                     <div class="info-box">
                         <h2 class="header">Moves</h2>
                         <form>
-                            <label for="search-moves-bar">Search Moves:</label>
-                            <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
-                            <label for="sort-moves-dropdown">Sort Moves:</label>
-                            <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
-                                <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
-                            </select>
-                            <label for="sort-asc-cb">Sort Ascending:</label>
-                            <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
+                            <div class="form-row">
+                                <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                                <div class="form-option">
+                                    <label class="note" for="sort-moves-dropdown">Sort Moves</label>
+                                    <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
+                                        <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
+                                    </select>
+                                </div>
+                                <div class="form-option">
+                                    <label class="note" for="filter-types-dropdown">Filter Types</label>
+                                    <select name="filter-types" id="filter-types-dropdown" v-model="selTypeFilter" @change="addTypeFilter">
+                                        <option value="-1" disabled>Add filter</option>
+                                        <option v-for="typeFilter in getAvailableTypeFilters" :key="typeFilter.id" :value="typeFilter.id">{{ typeFilter.label }}</option>
+                                    </select>
+                                </div>
+                                <div class="form-option">
+                                    <label class="note" for="filter-categories-dropdown">Filter Categories</label>
+                                    <select name="filter-categories" id="filter-categories-dropdown" v-model="selCategoryFilter" @change="addCategoryFilter">
+                                        <option value="-1" disabled>Add filter</option>
+                                        <option v-for="categoryFilter in getAvailableCategoryFilters" :key="categoryFilter.id" :value="categoryFilter.id">{{ categoryFilter.label }}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-option">
+                                    <label for="sort-asc-cb">Sort Ascending:</label>
+                                    <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
+                                </div>
+                            </div>
+                            <div class="form-row">
+
+                            </div>
+
+                            Applied Filters:
+                            <div>
+                                <filter-chip 
+                                    v-for="typeFilter in appliedTypeFilters" 
+                                    :key="typeFilter" 
+                                    :label="getTypeObject(typeFilter).label"
+                                    v-on:click="removeTypeFilter(typeFilter)">
+                                </filter-chip>
+                                <filter-chip 
+                                    v-for="categoryFilter in appliedCategoryFilters" 
+                                    :key="categoryFilter" 
+                                    :label="getCategoryObject(categoryFilter).label"
+                                    v-on:click="removeCategoryFilter(categoryFilter)">
+                                </filter-chip>
+                            </div>
                         </form>
                         <br>
                         <span class="note">(Showing {{ moveList.length }} Moves)</span>
@@ -120,7 +160,7 @@
                                 <div class="move-stats">     
                                     <div><p style="text-align: center; margin: 5px 0;">
                                         <type-chip :type="move.type"></type-chip></p>
-                                        <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
+                                        <p style="text-align: center; margin: 5px 0;"><span class="category-chip" 
                                                 :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
                                         {{ getCategoryObject(move.category).label }}</span></p>
                                     </div>
