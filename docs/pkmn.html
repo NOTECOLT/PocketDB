@@ -147,34 +147,25 @@
                             <template v-if="showMoveControls">
                                 <div class="form-row form-row-stack">
                                     <!-- Power Filter -->
-                                    <div class="form-option form-option-center">
-                                        <label class="note" for="min-power-filter">Filter Power</label>
-                                        <div class="form-controls">
-                                            <input class="range-input" name="min-power" id="min-power-filter" type="number" v-model="minPowerFilter" min="0" step="1" placeholder="Min"/>
-                                            <span>-</span>
-                                            <input class="range-input" name="max-power" id="max-power-filter" type="number" v-model="maxPowerFilter" min="0" step="1" placeholder="Max"/>
-                                        </div>
-                                    </div>
+                                    <range-control
+                                        label="Filter Power"
+                                        :min.sync="minPowerFilter"
+                                        :max.sync="maxPowerFilter">
+                                    </range-control>
 
                                     <!-- PP Filter -->
-                                    <div class="form-option form-option-center">
-                                        <label class="note" for="min-pp-filter">Filter PP</label>
-                                        <div class="form-controls">
-                                            <input class="range-input" name="min-pp" id="min-pp-filter" type="number" v-model="minPpFilter" min="0" step="1" placeholder="Min"/>
-                                            <span>-</span>
-                                            <input class="range-input" name="max-pp" id="max-pp-filter" type="number" v-model="maxPpFilter" min="0" step="1" placeholder="Max"/>
-                                        </div>
-                                    </div>
+                                    <range-control
+                                        label="Filter PP"
+                                        :min.sync="minPpFilter"
+                                        :max.sync="maxPpFilter">
+                                    </range-control>
 
                                     <!-- Accuracy Filter -->
-                                    <div class="form-option form-option-center">
-                                        <label class="note" for="min-accuracy-filter">Filter Accuracy</label>
-                                        <div class="form-controls">
-                                            <input class="range-input" name="min-accuracy" id="min-accuracy-filter" type="number" v-model="minAccuracyFilter" min="0" step="1" placeholder="Min"/>
-                                            <span>-</span>
-                                            <input class="range-input" name="max-accuracy" id="max-accuracy-filter" type="number" v-model="maxAccuracyFilter"  min="0" step="1" placeholder="Max"/>
-                                        </div>
-                                    </div>                         
+                                    <range-control
+                                        label="Filter Accuracy"
+                                        :min.sync="minAccuracyFilter"
+                                        :max.sync="maxAccuracyFilter">
+                                    </range-control>                     
                                 </div>
                             </template>
 

@@ -5,6 +5,7 @@ import "./components/type-chip.js";
 import "./components/filter-chip.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
+import "./components/form/range-control.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -237,43 +238,49 @@ new Vue({
             }
             
             // Apply Power Filter
-            if (this.minPowerFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.power >= this.minPowerFilter;
-                });
-            }
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minPowerFilter != null && this.minPowerFilter != "") {
+                    min = this.minPowerFilter;
+                }
 
-            if (this.maxPowerFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.power <= this.maxPowerFilter;
-                });
-            }
+                var max = 1000;
+                if (this.maxPowerFilter != null && this.maxPowerFilter != "") {
+                    max = this.maxPowerFilter;
+                }
+
+                return move.power >= min && move.power <= max;
+            });
 
             // Apply PP Filter
-            if (this.minPpFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.pp >= this.minPpFilter;
-                });
-            }
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minPpFilter != null && this.minPpFilter != "") {
+                    min = this.minPpFilter;
+                }
 
-            if (this.maxPpFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.pp <= this.maxPpFilter;
-                });
-            }
+                var max = 1000;
+                if (this.maxPpFilter != null && this.maxPpFilter != "") {
+                    max = this.maxPpFilter;
+                }
+
+                return move.pp >= min && move.pp <= max;
+            });
 
             // Apply Accuracy Filter
-            if (this.minAccuracyFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.accuracy >= this.minAccuracyFilter;
-                });
-            }
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minAccuracyFilter != null && this.minAccuracyFilter != "") {
+                    min = this.minAccuracyFilter;
+                }
 
-            if (this.maxAccuracyFilter != null) {
-                moveList = moveList.filter(move => {
-                    return move.accuracy <= this.maxAccuracyFilter;
-                });
-            }
+                var max = 1000;
+                if (this.maxAccuracyFilter != null && this.maxAccuracyFilter != "") {
+                    max = this.maxAccuracyFilter;
+                }
+
+                return move.accuracy >= min && move.accuracy <= max;
+            });
 
             // Sort Moves (Always sort last)
             moveList = (this.sortMovesAsc) ? moveList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(a,b))
