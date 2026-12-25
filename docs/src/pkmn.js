@@ -4,10 +4,13 @@ import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES }
 import { cleanPokemonData } from "./utils.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
+import "./components/category-chip.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
 import "./components/form/range-control.js";
 import "./components/form/toggle-control.js"
+import "./components/list/display-list.js";
+import "./components/list/move-item.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [

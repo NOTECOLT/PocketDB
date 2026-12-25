@@ -189,38 +189,10 @@
                             <br>
                             <p class="note">(Showing {{ moveList.length }} Moves)</p>
                         </form>
-                        <div class="display-list">
-                            <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
-                                <div><p class="name">{{ move.name }}</p></div>
-                                <div class="move-stats">     
-                                    <div><p style="text-align: center; margin: 5px 0;">
-                                        <type-chip :type="move.type"></type-chip></p>
-                                        <p style="text-align: center; margin: 5px 0;"><span class="category-chip" 
-                                                :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
-                                        {{ getCategoryObject(move.category).label }}</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="note">Power</p>
-                                        <p v-if="move.power">
-                                            {{ move.power }}
-                                        </p>
-                                        <p v-else>&mdash;</p>
-                                    </div>
-                                    <div>
-                                        <p>{{ move.pp }} <span class="note">PP</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="note">Accuracy</p>
-                                        <p v-if="move.accuracy">
-                                            {{ move.accuracy }}%
-                                        </p>
-                                        <p v-else>&mdash;</p>                    
-                                    </div>
-                                </div>
-                                <div><p style="font-weight: light;">{{ move.description }}</p></div>
-                            </div>
-                        </div>
-
+                        <display-list 
+                            :items="moveList"
+                            item-component="move-item">
+                        </display-list>
                     </div>
                 </div>
             </div>
