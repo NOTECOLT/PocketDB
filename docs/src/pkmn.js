@@ -3,6 +3,8 @@ import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
+import "./components/form/dropdown-control.js";
+import "./components/form/filter-dropdown-control.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -39,10 +41,8 @@ new Vue({
         sortMovesAsc: false,
         
         typeFilters: [],
-        selTypeFilter: "-1",
         appliedTypeFilters: [],
 
-        selCategoryFilter: "-1",
         appliedCategoryFilters: [],
 
         minPowerFilter: null,
@@ -178,18 +178,16 @@ new Vue({
         },
 
         /* Type Filter */
-        addTypeFilter() {
-            this.appliedTypeFilters.push(this.selTypeFilter);
-            this.selTypeFilter = "-1";
+        addTypeFilter(typeId) {
+            this.appliedTypeFilters.push(typeId);
         },
         removeTypeFilter(removedType) {
             this.appliedTypeFilters = this.appliedTypeFilters.filter(type => type != removedType);
         },
 
         /* Category Filter */
-        addCategoryFilter() {
-            this.appliedCategoryFilters.push(this.selCategoryFilter);
-            this.selCategoryFilter = "-1";
+        addCategoryFilter(categoryId) {
+            this.appliedCategoryFilters.push(categoryId);
         },
         removeCategoryFilter(removedCategory) {
             this.appliedCategoryFilters = this.appliedCategoryFilters.filter(category => category != removedCategory);

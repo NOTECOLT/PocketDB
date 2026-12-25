@@ -122,30 +122,25 @@
                                     </div>
 
                                     <!-- Sort Moves -->
-                                    <div class="form-option">
-                                        <label class="note" for="sort-moves-dropdown">Sort Moves</label>
-                                        <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
-                                            <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
-                                        </select>
-                                    </div>
+                                    <dropdown-control 
+                                        label="Sort Moves" 
+                                        :dropdown-options="sortOptions" 
+                                        :selected-option.sync="selSortOption">
+                                    </dropdown-control>
 
                                     <!-- Filter Types -->
-                                    <div class="form-option">
-                                        <label class="note" for="filter-types-dropdown">Filter Types</label>
-                                        <select name="filter-types" id="filter-types-dropdown" v-model="selTypeFilter" @change="addTypeFilter">
-                                            <option value="-1" disabled>Add filter</option>
-                                            <option v-for="typeFilter in getAvailableTypeFilters" :key="typeFilter.id" :value="typeFilter.id">{{ typeFilter.label }}</option>
-                                        </select>
-                                    </div>
+                                    <filter-dropdown-control 
+                                        label="Filter Types" 
+                                        :dropdown-options="getAvailableTypeFilters" 
+                                        @add="addTypeFilter">
+                                    </filter-dropdown-control>
 
                                     <!-- Filter Categories -->
-                                    <div class="form-option">
-                                        <label class="note" for="filter-categories-dropdown">Filter Categories</label>
-                                        <select name="filter-categories" id="filter-categories-dropdown" v-model="selCategoryFilter" @change="addCategoryFilter">
-                                            <option value="-1" disabled>Add filter</option>
-                                            <option v-for="categoryFilter in getAvailableCategoryFilters" :key="categoryFilter.id" :value="categoryFilter.id">{{ categoryFilter.label }}</option>
-                                        </select>
-                                    </div>
+                                    <filter-dropdown-control
+                                        label="Filter Categories"
+                                        :dropdown-options="getAvailableCategoryFilters"
+                                        @add="addCategoryFilter">
+                                    </filter-dropdown-control>
                                 </template>
 
                             </div>
