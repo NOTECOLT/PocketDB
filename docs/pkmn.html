@@ -188,9 +188,9 @@
                                     v-on:click="removeCategoryFilter(categoryFilter)">
                                 </filter-chip>
                             </div>
+                            <br>
+                            <span class="note">(Showing {{ moveList.length }} Moves)</span>
                         </form>
-                        <br>
-                        <span class="note">(Showing {{ moveList.length }} Moves)</span>
                         <div class="display-list">
                             <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
                                 <div><p class="name">{{ move.name }}</p></div>
