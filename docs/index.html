@@ -52,18 +52,31 @@
                             :disabled="appliedTypeFilters.length >= 2"
                             @add="addTypeFilter">
                         </filter-dropdown-control>
+                
+                        <!-- Filter Regulations -->
+                        <filter-dropdown-control 
+                            label="Filter Regulations" 
+                            :dropdown-options="getAvailableRegulationFilters" 
+                            @add="addRegulationFilter">
+                        </filter-dropdown-control>
                     </template>
                 </div>
 
                 <template v-if="showGridControls">
                     <p>Applied Filters:</p>
                     <div>
-                        <p class="note" v-if="appliedTypeFilters.length == 0">(No Applied Filters)</p>
-                        <filter-chip 
-                            v-for="typeFilter in appliedTypeFilters" 
-                            :key="typeFilter" 
+                        <p class="note" v-if="appliedTypeFilters.length == 0 && appliedRegulationFilters.length == 0">(No Applied Filters)</p>
+                        <filter-chip
+                            v-for="typeFilter in appliedTypeFilters"
+                            :key="'type-' + typeFilter"
                             :label="getTypeObject(typeFilter).label"
                             v-on:click="removeTypeFilter(typeFilter)">
+                        </filter-chip>
+                        <filter-chip 
+                            v-for="regulationFilter in appliedRegulationFilters" 
+                            :key="'regulation-' + regulationFilter"
+                            :label="getRegulationLabel(regulationFilter)"
+                            v-on:click="removeRegulationFilter(regulationFilter)">
                         </filter-chip>
                     </div>
                 </template>

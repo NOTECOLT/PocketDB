@@ -1,7 +1,7 @@
 import { getDatabase, query } from "./db.js";
 import { queryForms } from "./queries.js";
 import { cleanPokemonData } from "./utils.js";
-import { getTypeObject, TYPES } from "./lookups.js";
+import { getTypeObject, getRegulationLabel, TYPES, REGULATIONS } from "./lookups.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
 import "./components/form/dropdown-control.js";
@@ -34,6 +34,7 @@ new Vue({
         sortPkmnAsc: true,
 
         appliedTypeFilters: [],
+        appliedRegulationFilters: [],
     },
     mounted() {
         let db = getDatabase();
@@ -60,6 +61,14 @@ new Vue({
         getTypeObject(type_id) {
             return getTypeObject(type_id);
         },
+        /**
+         * Wrapper method for getRegulationLabel to be used in html
+         * @param {int} regulation_id
+         * @returns
+         */
+        getRegulationLabel(regulation_id) {
+            return getRegulationLabel(regulation_id);
+        },
 
         /* Type Filter */
         addTypeFilter(typeId) {
@@ -69,10 +78,22 @@ new Vue({
         removeTypeFilter(removedType) {
             this.appliedTypeFilters = this.appliedTypeFilters.filter(type => type != removedType);
         },
+
+        /* Regulation Filter */
+        addRegulationFilter(regulationId) {
+            this.appliedRegulationFilters.push(regulationId);
+        },
+        removeRegulationFilter(removedRegulation) {
+            this.appliedRegulationFilters = this.appliedRegulationFilters.filter(regulation => regulation != removedRegulation);
+        },
     },
     computed: {
         getAvailableTypeFilters() {
             return TYPES.filter(type => !this.appliedTypeFilters.includes(type.id));
+        },
+
+        getAvailableRegulationFilters() {
+            return REGULATIONS.filter(reg => !this.appliedRegulationFilters.includes(reg.id));
         },
         
         pkmnList() {
@@ -105,7 +126,14 @@ new Vue({
             } else if (this.appliedTypeFilters.length == 2) {
                 pkmnList = pkmnList.filter(pkmn => {
                     return this.appliedTypeFilters.includes(pkmn.type1) && this.appliedTypeFilters.includes(pkmn.type2);
-                });               
+                });
+            }
+
+            // Apply Regulation Filter
+            if (this.appliedRegulationFilters.length > 0) {
+                pkmnList = pkmnList.filter(pkmn => {
+                    return this.appliedRegulationFilters.every(regulation => pkmn.regulations.includes(regulation));
+                });
             }
 
             // Sort Pokemon (Always sort last)

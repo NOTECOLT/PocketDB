@@ -42,11 +42,11 @@ export const MOVE_CATEGORIES = [
     {label: "Status", bg:"#7a96b2ff", color: "black", id: 2}        // 2
 ]
 
-const REGULATIONS = [
-    {label: "M-A"},         // 0
-    {label: "M-B"},         // 1
-    {label: "M-C"},         // 2
-    {label: "M-D"},         // 3
+export const REGULATIONS = [
+    {label: "M-A", id: 0},         // 0
+    {label: "M-B", id: 1},         // 1
+    {label: "M-C", id: 2},         // 2
+    {label: "M-D", id: 3},         // 3
 ]
 
 const FORM_TYPES = [
