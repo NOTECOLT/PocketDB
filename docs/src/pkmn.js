@@ -1,6 +1,7 @@
 import { getDatabase, query } from "./db.js";
-import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
+import { queryForms, QUERY_MOVESET } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
+import { cleanPokemonData } from "./utils.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
 import "./components/form/dropdown-control.js";
@@ -87,8 +88,12 @@ new Vue({
         let db = getDatabase();
         
         db.then(db => {
-            this.forms = query(db, QUERY_FORMS, [this.speciesId]);
-            
+            this.forms = query(db, queryForms(false), [this.speciesId]);
+    
+            this.forms.forEach(form => {
+                cleanPokemonData(form);
+            });
+
             var form;
             if (this.formId == undefined || this.formId == null) {
                 form = this.forms[0];
@@ -101,19 +106,7 @@ new Vue({
                 form = this.forms[0];
             }
 
-            this.forms.forEach(form => {
-                form.img_url = `./assets/img/pkmn/${form.img_url}`;
-            });
-
             this.currentForm = form;
-            
-            this.currentForm.abilities = JSON.parse(this.currentForm.abilities);
-            this.currentForm.abilities.forEach(ability => {
-                ability.is_hidden = (ability.is_hidden != null && ability.is_hidden != undefined);
-            });
-            this.currentForm.abilities.sort((a, b) => a.is_hidden - b.is_hidden);
-
-            this.currentForm.regulations = JSON.parse(this.currentForm.regulations);
 
             this.stats = [
                 {label: "HP", value: form.hp},

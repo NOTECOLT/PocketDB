@@ -1,5 +1,6 @@
 import { getDatabase, query } from "./db.js";
-import { QUERY_THUMBNAILS } from "./queries.js";
+import { queryForms } from "./queries.js";
+import { cleanPokemonData } from "./utils.js";
 
 new Vue({
     el: '#vue-app',
@@ -12,13 +13,12 @@ new Vue({
         let db = getDatabase();
         db.then(db => {
             // load all pokemon
-            this.pkmn = query(db, QUERY_THUMBNAILS);
+            this.pkmn = query(db, queryForms(true));
             
-            // fix img url to proper path
             this.pkmn.forEach(pkmn => {
-                pkmn.img_url = `./assets/img/pkmn/${pkmn.img_url}`;
+                cleanPokemonData(pkmn);
             });
-
+            
             console.log(`Loaded ${this.pkmn.length} pokemon.`);
         });
     },
