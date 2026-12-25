@@ -189,7 +189,7 @@ new Vue({
             return this.typeFilters.filter(type => !this.appliedTypeFilters.includes(type.id));
         },
         getAvailableCategoryFilters() {
-            return MOVE_CATEGORIES;
+            return MOVE_CATEGORIES.filter(category => !this.appliedCategoryFilters.includes(category.id));
         },
 
         /**
