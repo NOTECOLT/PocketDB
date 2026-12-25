@@ -191,7 +191,7 @@ new Vue({
         },
         removeCategoryFilter(removedCategory) {
             this.appliedCategoryFilters = this.appliedCategoryFilters.filter(category => category != removedCategory);
-        },
+        }
     },
     computed: {
         getAvailableTypeFilters() {

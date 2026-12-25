@@ -105,12 +105,25 @@
                         <form>
                             <div class="form-row">
                                 <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                                
+                                <!-- Sort Order -->
+                                <div class="form-option form-option-center form-option-fit">
+                                    <span class="note">Sort Order</span>
+                                    <div class="form-controls">
+                                        <button type="button" @click="sortMovesAsc = true" :disabled="sortMovesAsc">&uarr;</button>
+                                        <button type="button" @click="sortMovesAsc = false" :disabled="!sortMovesAsc">&darr;</button>
+                                    </div>
+                                </div>
+
+                                <!-- Sort Moves -->
                                 <div class="form-option">
                                     <label class="note" for="sort-moves-dropdown">Sort Moves</label>
                                     <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
                                         <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
                                     </select>
                                 </div>
+
+                                <!-- Filter Types -->
                                 <div class="form-option">
                                     <label class="note" for="filter-types-dropdown">Filter Types</label>
                                     <select name="filter-types" id="filter-types-dropdown" v-model="selTypeFilter" @change="addTypeFilter">
@@ -118,6 +131,8 @@
                                         <option v-for="typeFilter in getAvailableTypeFilters" :key="typeFilter.id" :value="typeFilter.id">{{ typeFilter.label }}</option>
                                     </select>
                                 </div>
+
+                                <!-- Filter Categories -->
                                 <div class="form-option">
                                     <label class="note" for="filter-categories-dropdown">Filter Categories</label>
                                     <select name="filter-categories" id="filter-categories-dropdown" v-model="selCategoryFilter" @change="addCategoryFilter">
@@ -127,15 +142,10 @@
                                 </div>
                             </div>
                             <div class="form-row">
-                                <div class="form-option">
-                                    <label class="note" for="sort-asc-cb">Sort Ascending</label>
-                                    <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
-                                </div>
-
                                 <!-- Power Filter -->
-                                <div class="range-filter">
+                                <div class="form-option form-option-center">
                                     <label class="note" for="min-power-filter">Filter Power</label>
-                                    <div class="range-inputs">
+                                    <div class="form-controls">
                                         <input name="min-power" id="min-power-filter" type="number" v-model="minPowerFilter" min="0" step="1" placeholder="Min"/>
                                         <span>-</span>
                                         <input name="max-power" id="max-power-filter" type="number" v-model="maxPowerFilter" min="0" step="1" placeholder="Max"/>
@@ -143,9 +153,9 @@
                                 </div>
 
                                 <!-- PP Filter -->
-                                <div class="range-filter">
+                                <div class="form-option form-option-center">
                                     <label class="note" for="min-pp-filter">Filter PP</label>
-                                    <div class="range-inputs">
+                                    <div class="form-controls">
                                         <input name="min-pp" id="min-pp-filter" type="number" v-model="minPpFilter" min="0" step="1" placeholder="Min"/>
                                         <span>-</span>
                                         <input name="max-pp" id="max-pp-filter" type="number" v-model="maxPpFilter" min="0" step="1" placeholder="Max"/>
@@ -153,9 +163,9 @@
                                 </div>
 
                                 <!-- Accuracy Filter -->
-                                <div class="range-filter">
+                                <div class="form-option form-option-center">
                                     <label class="note" for="min-accuracy-filter">Filter Accuracy</label>
-                                    <div class="range-inputs">
+                                    <div class="form-controls">
                                         <input name="min-accuracy" id="min-accuracy-filter" type="number" v-model="minAccuracyFilter" min="0" step="1" placeholder="Min"/>
                                         <span>-</span>
                                         <input name="max-accuracy" id="max-accuracy-filter" type="number" v-model="maxAccuracyFilter"  min="0" step="1" placeholder="Max"/>
