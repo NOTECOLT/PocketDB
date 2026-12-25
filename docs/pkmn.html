@@ -45,19 +45,14 @@
                                 </div>
                                 &middot;
                                 <div>
-                                    <span class="type-label" 
-                                            :style="{ color: type1.color, backgroundColor: type1.bg }">
-                                        {{ type1.label }}</span>
-                                    <span class="type-label" 
-                                            v-if="type2 != null" 
-                                            :style="{ color: type2.color,backgroundColor: type2.bg }">
-                                        {{ type2.label }}</span> 
+                                    <type-chip :type="type1"></type-chip>
+                                    <type-chip :type="type2" v-if="type2 != null"></type-chip>
                                 </div>
                                 &middot;
                                 <div class="labelled-tags">
                                     <span class="note">Regulations</span>
                                     <div class="regulation-list">
-                                        <span class="regulation-label" 
+                                        <span class="regulation-chip" 
                                                 v-for="regulation in currentForm.regulations" keys="regulation" >
                                             {{ getRegulationLabel(regulation) }}</span> 
                                     </div>
@@ -108,25 +103,99 @@
                     <div class="info-box">
                         <h2 class="header">Moves</h2>
                         <form>
-                            <label for="search-moves-bar">Search Moves:</label>
-                            <input type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
-                            <label for="sort-moves-dropdown">Sort Moves:</label>
-                            <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
-                                <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
-                            </select>
-                            <label for="sort-asc-cb">Sort Ascending:</label>
-                            <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
+                            <div class="form-row">
+                                <div class="search-bar-wrapper">
+                                    <p class="note-toggle note" @click="showMoveControls = !showMoveControls">
+                                        ({{ showMoveControls ? 'Hide Filters' : 'Show Filters' }})
+                                    </p>
+
+                                    <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                                </div>
+                                <!-- Sort Order -->
+                                <toggle-control
+                                    label="Sort Order"
+                                    :toggle.sync="sortMovesAsc"
+                                    true-label="&uarr;"
+                                    false-label="&darr;">
+                                </toggle-control>
+
+                                <!-- Sort Moves -->
+                                <dropdown-control 
+                                    label="Sort Moves" 
+                                    :dropdown-options="sortOptions" 
+                                    :selected-option.sync="selSortOption">
+                                </dropdown-control>
+
+                                <template v-if="showMoveControls">
+                                    <!-- Filter Types -->
+                                    <filter-dropdown-control 
+                                        label="Filter Types" 
+                                        :dropdown-options="getAvailableTypeFilters" 
+                                        @add="addTypeFilter">
+                                    </filter-dropdown-control>
+
+                                    <!-- Filter Categories -->
+                                    <filter-dropdown-control
+                                        label="Filter Categories"
+                                        :dropdown-options="getAvailableCategoryFilters"
+                                        @add="addCategoryFilter">
+                                    </filter-dropdown-control>
+                                </template>
+
+                            </div>
+                            <template v-if="showMoveControls">
+                                <div class="form-row form-row-stack">
+                                    <!-- Power Filter -->
+                                    <range-control
+                                        label="Filter Power"
+                                        :min.sync="minPowerFilter"
+                                        :max.sync="maxPowerFilter">
+                                    </range-control>
+
+                                    <!-- PP Filter -->
+                                    <range-control
+                                        label="Filter PP"
+                                        :min.sync="minPpFilter"
+                                        :max.sync="maxPpFilter">
+                                    </range-control>
+
+                                    <!-- Accuracy Filter -->
+                                    <range-control
+                                        label="Filter Accuracy"
+                                        :min.sync="minAccuracyFilter"
+                                        :max.sync="maxAccuracyFilter">
+                                    </range-control>                     
+                                </div>
+                            
+
+
+                                <p>Applied Filters:</p>
+                                <div>
+                                    <p class="note" v-if="appliedTypeFilters.length == 0 && appliedCategoryFilters.length == 0">(No Applied Filters)</p>
+                                    <filter-chip 
+                                        v-for="typeFilter in appliedTypeFilters" 
+                                        :key="typeFilter" 
+                                        :label="getTypeObject(typeFilter).label"
+                                        v-on:click="removeTypeFilter(typeFilter)">
+                                    </filter-chip>
+                                    <filter-chip 
+                                        v-for="categoryFilter in appliedCategoryFilters" 
+                                        :key="categoryFilter" 
+                                        :label="getCategoryObject(categoryFilter).label"
+                                        v-on:click="removeCategoryFilter(categoryFilter)">
+                                    </filter-chip>
+                                </div>
+                            </template>
+                            <br>
+                            <p class="note">(Showing {{ moveList.length }} Moves)</p>
                         </form>
-                        <br>
-                        <span class="note">(Showing {{ moveList.length }} Moves)</span>
                         <div class="display-list">
                             <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
                                 <div><p class="name">{{ move.name }}</p></div>
                                 <div class="move-stats">     
-                                    <div><p style="text-align: center; margin: 5px 0;"><span class="type-label" 
-                                                :style="{ color: getTypeObject(move.type).color, backgroundColor: getTypeObject(move.type).bg }">
-                                        {{ getTypeObject(move.type).label }}</span></p>
-                                        <p style="text-align: center; margin: 5px 0;"><span class="category-label" 
+                                    <div><p style="text-align: center; margin: 5px 0;">
+                                        <type-chip :type="move.type"></type-chip></p>
+                                        <p style="text-align: center; margin: 5px 0;"><span class="category-chip" 
                                                 :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
                                         {{ getCategoryObject(move.category).label }}</span></p>
                                     </div>

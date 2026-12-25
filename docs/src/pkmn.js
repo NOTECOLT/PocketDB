@@ -1,6 +1,13 @@
 import { getDatabase, query } from "./db.js";
-import { QUERY_FORMS, QUERY_MOVESET, QUERY_SPECIES } from "./queries.js";
-import { getTypeObject, getCategoryObject, getRegulationLabel } from "./lookups.js";
+import { queryForms, QUERY_MOVESET } from "./queries.js";
+import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
+import { cleanPokemonData } from "./utils.js";
+import "./components/type-chip.js";
+import "./components/filter-chip.js";
+import "./components/form/dropdown-control.js";
+import "./components/form/filter-dropdown-control.js";
+import "./components/form/range-control.js";
+import "./components/form/toggle-control.js"
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -29,10 +36,26 @@ const SORT_OPTIONS = [
 new Vue({
     el: '#vue-app',
     data: {
-        // Sorting Controls
+        // Sorting & Filtering Controls for Moves
+        showMoveControls: window.matchMedia('(min-width: 768px)').matches, // automatically show for desktop, hide for mobile
+
         sortOptions: SORT_OPTIONS,
         selSortOption: 0,
         sortMovesAsc: false,
+        
+        typeFilters: [],
+        appliedTypeFilters: [],
+
+        appliedCategoryFilters: [],
+
+        minPowerFilter: null,
+        maxPowerFilter: null,
+
+        minPpFilter: null,
+        maxPpFilter: null,
+
+        minAccuracyFilter: null,
+        maxAccuracyFilter: null,
 
         // Loaded from the URL
         speciesId: -1,
@@ -65,8 +88,12 @@ new Vue({
         let db = getDatabase();
         
         db.then(db => {
-            this.forms = query(db, QUERY_FORMS, [this.speciesId]);
-            
+            this.forms = query(db, queryForms(false), [this.speciesId]);
+    
+            this.forms.forEach(form => {
+                cleanPokemonData(form);
+            });
+
             var form;
             if (this.formId == undefined || this.formId == null) {
                 form = this.forms[0];
@@ -79,14 +106,7 @@ new Vue({
                 form = this.forms[0];
             }
 
-            this.forms.forEach(form => {
-                form.img_url = `./assets/img/pkmn/${form.img_url}`;
-            });
-
             this.currentForm = form;
-            
-            this.currentForm.abilities = JSON.parse(this.currentForm.abilities);
-            this.currentForm.regulations = JSON.parse(this.currentForm.regulations);
 
             this.stats = [
                 {label: "HP", value: form.hp},
@@ -96,10 +116,15 @@ new Vue({
                 {label: "Sp.Defense", value: form.sp_defense},
                 {label: "Speed", value: form.speed},
             ]
-            this.type1 = getTypeObject(form.type1);
-            this.type2 = getTypeObject(form.type2);
+            this.type1 = form.type1;
+            if (form.type2 != null) 
+                this.type2 = form.type2;
             
             this.moveset = query(db, QUERY_MOVESET, [form.moveset_id]);
+
+            // get list of unique types in movelist
+            this.typeFilters = [...new Set(this.moveset.map(move => move.type))]
+                .map(type => getTypeObject(type));
             this.isLoading = true;  
         });
     },
@@ -145,9 +170,32 @@ new Vue({
          */
         getRegulationLabel(regulation_id) {
             return getRegulationLabel(regulation_id);
+        },
+
+        /* Type Filter */
+        addTypeFilter(typeId) {
+            this.appliedTypeFilters.push(typeId);
+        },
+        removeTypeFilter(removedType) {
+            this.appliedTypeFilters = this.appliedTypeFilters.filter(type => type != removedType);
+        },
+
+        /* Category Filter */
+        addCategoryFilter(categoryId) {
+            this.appliedCategoryFilters.push(categoryId);
+        },
+        removeCategoryFilter(removedCategory) {
+            this.appliedCategoryFilters = this.appliedCategoryFilters.filter(category => category != removedCategory);
         }
     },
     computed: {
+        getAvailableTypeFilters() {
+            return this.typeFilters.filter(type => !this.appliedTypeFilters.includes(type.id));
+        },
+        getAvailableCategoryFilters() {
+            return MOVE_CATEGORIES.filter(category => !this.appliedCategoryFilters.includes(category.id));
+        },
+
         /**
          * @returns Sum total of every stat number
          */
@@ -167,6 +215,65 @@ new Vue({
             // Apply Search Term
             moveList = moveList.filter(move => {
                 return regex.test(move.name);
+            });
+
+            // Apply Type Filter
+            if (this.appliedTypeFilters.length > 0) {
+                moveList = moveList.filter(move => {
+                    return this.appliedTypeFilters.includes(move.type);
+                })
+            }
+
+            // Apply Category Filter
+            if (this.appliedCategoryFilters.length > 0) {
+                moveList = moveList.filter(move => {
+                    return this.appliedCategoryFilters.includes(move.category);
+                })      
+            }
+            
+            // Apply Power Filter
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minPowerFilter != null && this.minPowerFilter != "") {
+                    min = this.minPowerFilter;
+                }
+
+                var max = 1000;
+                if (this.maxPowerFilter != null && this.maxPowerFilter != "") {
+                    max = this.maxPowerFilter;
+                }
+
+                return move.power >= min && move.power <= max;
+            });
+
+            // Apply PP Filter
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minPpFilter != null && this.minPpFilter != "") {
+                    min = this.minPpFilter;
+                }
+
+                var max = 1000;
+                if (this.maxPpFilter != null && this.maxPpFilter != "") {
+                    max = this.maxPpFilter;
+                }
+
+                return move.pp >= min && move.pp <= max;
+            });
+
+            // Apply Accuracy Filter
+            moveList = moveList.filter(move => {
+                var min = 0;
+                if (this.minAccuracyFilter != null && this.minAccuracyFilter != "") {
+                    min = this.minAccuracyFilter;
+                }
+
+                var max = 1000;
+                if (this.maxAccuracyFilter != null && this.maxAccuracyFilter != "") {
+                    max = this.maxAccuracyFilter;
+                }
+
+                return move.accuracy >= min && move.accuracy <= max;
             });
 
             // Sort Moves (Always sort last)
