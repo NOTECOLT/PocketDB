@@ -141,7 +141,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-row">
+                            <div class="form-row form-row-stack">
                                 <!-- Power Filter -->
                                 <div class="form-option form-option-center">
                                     <label class="note" for="min-power-filter">Filter Power</label>
@@ -175,6 +175,7 @@
 
                             Applied Filters:
                             <div>
+                                <p class="note" v-if="appliedTypeFilters.length == 0 && appliedCategoryFilters.length == 0">(No Applied Filters)</p>
                                 <filter-chip 
                                     v-for="typeFilter in appliedTypeFilters" 
                                     :key="typeFilter" 

@@ -160,6 +160,7 @@ form {
 .form-row {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: flex-end;
     margin: 5px 0;
     justify-content: center;
@@ -170,18 +171,24 @@ form {
     min-width: 0;
 }
 
+.form-row-stack > * {
+    flex: 0 0 40%;
+    max-width: none;
+}
+
 .search-bar {
     box-sizing: border-box;
     width: calc(100% - 20px);
     margin: 10px 10px 0;
     padding: 5px;
+    flex: 1 1 100%;
 }
 
 .form-option {
     display: flex;
     flex-direction: column;
     max-width: 150px;
-    margin: 0 10px;
+    margin: 0 5px;
 }
 
 .form-option-center {
@@ -272,5 +279,22 @@ form {
 
     header {
         align-items: last baseline;
+    }
+
+    .form-row {
+        flex-wrap: nowrap;
+    }
+
+    .search-bar {
+        flex: 1;
+    }
+
+    .form-row-stack > * {
+        flex: 1;
+        max-width: 150px;
+    }
+
+    .form-option {
+        margin: 0 10px;
     }
 }
