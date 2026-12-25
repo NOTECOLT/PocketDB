@@ -17,6 +17,7 @@
     gap: 10px;
     justify-content: center;
     place-items: center;
+    margin: 5px 0;
 }
 
 .alt-forms-container > div {
