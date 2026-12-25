@@ -1,0 +1,19 @@
+/* Ability Display */
+.ability-wrapper {
+    display: grid;
+    align-items: center;
+    grid-template-rows: auto auto;
+    background-color: rgb(223, 227, 235);
+    border-radius: 5px;
+    margin: 5px 0;
+    gap: 5px 5px;
+    padding: 10px 5px;
+}
+
+@media (min-width: 768px) {
+    .ability-wrapper {
+        display: grid;
+        grid-template-columns: 15% auto;
+        gap: 2px 5px;
+    }
+}

@@ -1,0 +1,146 @@
+/* Form Controls */
+
+input, select, textarea, button {
+    font: inherit;
+}
+
+input, select {
+    background-color: rgb(223, 227, 235);
+    border: 0;
+    border-radius: 5px;
+}
+
+button {
+    background-color: rgb(223, 227, 235);
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, scale 0.2s ease;
+}
+
+button:hover {
+    background-color: rgb(200, 205, 216);
+    scale: 1.1;
+}
+
+button:active {
+    scale: 0.95;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+select {
+    box-sizing: border-box;
+    width: calc(100% - 20px);
+    padding: 5px;
+
+    justify-self: stretch;
+    max-width: 200px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: white;
+    padding-bottom: 10px;
+}
+
+.note-toggle {
+    cursor: pointer;
+    width: fit-content;
+    transition: scale 0.2s ease;
+}
+
+.note-toggle:hover {
+    color: rgb(87, 182, 238);
+    scale: 1.1;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin: 5px 0;
+    justify-content: center;
+}
+
+.form-row > * {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-row-stack > * {
+    flex: 0 0 40%;
+    max-width: none;
+}
+
+.search-bar-wrapper {
+    margin: 10px 10px 0;
+    flex: 1 1 100%;
+}
+
+.search-bar {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 5px;
+    text-align: center;
+}
+
+.form-option {
+    display: flex;
+    flex-direction: column;
+    max-width: 150px;
+    margin: 0 5px;
+}
+
+.form-option-center {
+    align-items: center;
+}
+
+.form-option-fit {
+    flex: 0 0 auto;
+    margin-right: 10px;
+}
+
+.form-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.range-input {
+    width: 50px;
+    padding: 5px;
+}
+
+@media (min-width: 768px) {
+    .form-row {
+        flex-wrap: nowrap;
+    }
+
+    .search-bar-wrapper {
+        flex: 1;
+    }
+
+    .search-bar {
+        text-align: left;
+    }
+
+    .form-row-stack > * {
+        flex: 1;
+        max-width: 150px;
+    }
+
+    .form-option {
+        margin: 0 10px;
+    }
+}
