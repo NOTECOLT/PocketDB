@@ -104,76 +104,87 @@
                         <h2 class="header">Moves</h2>
                         <form>
                             <div class="form-row">
-                                <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
-                                
-                                <!-- Sort Order -->
-                                <div class="form-option form-option-center form-option-fit">
-                                    <span class="note">Sort Order</span>
-                                    <div class="form-controls">
-                                        <button type="button" @click="sortMovesAsc = true" :disabled="sortMovesAsc">&uarr;</button>
-                                        <button type="button" @click="sortMovesAsc = false" :disabled="!sortMovesAsc">&darr;</button>
+                                <div class="search-bar-wrapper">
+                                    <p class="note-toggle note" @click="showMoveControls = !showMoveControls">
+                                        ({{ showMoveControls ? 'Hide Filters' : 'Show Filters' }})
+                                    </p>
+
+                                    <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
+                                </div>
+                                <template v-if="showMoveControls">
+                                    <!-- Sort Order -->
+                                    <div class="form-option form-option-center form-option-fit">
+                                        <span class="note">Sort Order</span>
+                                        <div class="form-controls">
+                                            <button type="button" @click="sortMovesAsc = true" :disabled="sortMovesAsc">&uarr;</button>
+                                            <button type="button" @click="sortMovesAsc = false" :disabled="!sortMovesAsc">&darr;</button>
+                                        </div>
                                     </div>
-                                </div>
 
-                                <!-- Sort Moves -->
-                                <div class="form-option">
-                                    <label class="note" for="sort-moves-dropdown">Sort Moves</label>
-                                    <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
-                                        <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
-                                    </select>
-                                </div>
+                                    <!-- Sort Moves -->
+                                    <div class="form-option">
+                                        <label class="note" for="sort-moves-dropdown">Sort Moves</label>
+                                        <select name="sort-moves" id="sort-moves-dropdown" v-model="selSortOption">
+                                            <option v-for="sortOption in sortOptions" :key="sortOption.id" :value="sortOption.id">{{ sortOption.label }}</option>
+                                        </select>
+                                    </div>
 
-                                <!-- Filter Types -->
-                                <div class="form-option">
-                                    <label class="note" for="filter-types-dropdown">Filter Types</label>
-                                    <select name="filter-types" id="filter-types-dropdown" v-model="selTypeFilter" @change="addTypeFilter">
-                                        <option value="-1" disabled>Add filter</option>
-                                        <option v-for="typeFilter in getAvailableTypeFilters" :key="typeFilter.id" :value="typeFilter.id">{{ typeFilter.label }}</option>
-                                    </select>
-                                </div>
+                                    <!-- Filter Types -->
+                                    <div class="form-option">
+                                        <label class="note" for="filter-types-dropdown">Filter Types</label>
+                                        <select name="filter-types" id="filter-types-dropdown" v-model="selTypeFilter" @change="addTypeFilter">
+                                            <option value="-1" disabled>Add filter</option>
+                                            <option v-for="typeFilter in getAvailableTypeFilters" :key="typeFilter.id" :value="typeFilter.id">{{ typeFilter.label }}</option>
+                                        </select>
+                                    </div>
 
-                                <!-- Filter Categories -->
-                                <div class="form-option">
-                                    <label class="note" for="filter-categories-dropdown">Filter Categories</label>
-                                    <select name="filter-categories" id="filter-categories-dropdown" v-model="selCategoryFilter" @change="addCategoryFilter">
-                                        <option value="-1" disabled>Add filter</option>
-                                        <option v-for="categoryFilter in getAvailableCategoryFilters" :key="categoryFilter.id" :value="categoryFilter.id">{{ categoryFilter.label }}</option>
-                                    </select>
-                                </div>
+                                    <!-- Filter Categories -->
+                                    <div class="form-option">
+                                        <label class="note" for="filter-categories-dropdown">Filter Categories</label>
+                                        <select name="filter-categories" id="filter-categories-dropdown" v-model="selCategoryFilter" @change="addCategoryFilter">
+                                            <option value="-1" disabled>Add filter</option>
+                                            <option v-for="categoryFilter in getAvailableCategoryFilters" :key="categoryFilter.id" :value="categoryFilter.id">{{ categoryFilter.label }}</option>
+                                        </select>
+                                    </div>
+                                </template>
+
                             </div>
-                            <div class="form-row form-row-stack">
-                                <!-- Power Filter -->
-                                <div class="form-option form-option-center">
-                                    <label class="note" for="min-power-filter">Filter Power</label>
-                                    <div class="form-controls">
-                                        <input name="min-power" id="min-power-filter" type="number" v-model="minPowerFilter" min="0" step="1" placeholder="Min"/>
-                                        <span>-</span>
-                                        <input name="max-power" id="max-power-filter" type="number" v-model="maxPowerFilter" min="0" step="1" placeholder="Max"/>
+                            <template v-if="showMoveControls">
+                                <div class="form-row form-row-stack">
+                                    <!-- Power Filter -->
+                                    <div class="form-option form-option-center">
+                                        <label class="note" for="min-power-filter">Filter Power</label>
+                                        <div class="form-controls">
+                                            <input class="range-input" name="min-power" id="min-power-filter" type="number" v-model="minPowerFilter" min="0" step="1" placeholder="Min"/>
+                                            <span>-</span>
+                                            <input class="range-input" name="max-power" id="max-power-filter" type="number" v-model="maxPowerFilter" min="0" step="1" placeholder="Max"/>
+                                        </div>
                                     </div>
+
+                                    <!-- PP Filter -->
+                                    <div class="form-option form-option-center">
+                                        <label class="note" for="min-pp-filter">Filter PP</label>
+                                        <div class="form-controls">
+                                            <input class="range-input" name="min-pp" id="min-pp-filter" type="number" v-model="minPpFilter" min="0" step="1" placeholder="Min"/>
+                                            <span>-</span>
+                                            <input class="range-input" name="max-pp" id="max-pp-filter" type="number" v-model="maxPpFilter" min="0" step="1" placeholder="Max"/>
+                                        </div>
+                                    </div>
+
+                                    <!-- Accuracy Filter -->
+                                    <div class="form-option form-option-center">
+                                        <label class="note" for="min-accuracy-filter">Filter Accuracy</label>
+                                        <div class="form-controls">
+                                            <input class="range-input" name="min-accuracy" id="min-accuracy-filter" type="number" v-model="minAccuracyFilter" min="0" step="1" placeholder="Min"/>
+                                            <span>-</span>
+                                            <input class="range-input" name="max-accuracy" id="max-accuracy-filter" type="number" v-model="maxAccuracyFilter"  min="0" step="1" placeholder="Max"/>
+                                        </div>
+                                    </div>                         
                                 </div>
+                            </template>
 
-                                <!-- PP Filter -->
-                                <div class="form-option form-option-center">
-                                    <label class="note" for="min-pp-filter">Filter PP</label>
-                                    <div class="form-controls">
-                                        <input name="min-pp" id="min-pp-filter" type="number" v-model="minPpFilter" min="0" step="1" placeholder="Min"/>
-                                        <span>-</span>
-                                        <input name="max-pp" id="max-pp-filter" type="number" v-model="maxPpFilter" min="0" step="1" placeholder="Max"/>
-                                    </div>
-                                </div>
 
-                                <!-- Accuracy Filter -->
-                                <div class="form-option form-option-center">
-                                    <label class="note" for="min-accuracy-filter">Filter Accuracy</label>
-                                    <div class="form-controls">
-                                        <input name="min-accuracy" id="min-accuracy-filter" type="number" v-model="minAccuracyFilter" min="0" step="1" placeholder="Min"/>
-                                        <span>-</span>
-                                        <input name="max-accuracy" id="max-accuracy-filter" type="number" v-model="maxAccuracyFilter"  min="0" step="1" placeholder="Max"/>
-                                    </div>
-                                </div>                         
-                            </div>
-
-                            Applied Filters:
+                            <p>Applied Filters:</p>
                             <div>
                                 <p class="note" v-if="appliedTypeFilters.length == 0 && appliedCategoryFilters.length == 0">(No Applied Filters)</p>
                                 <filter-chip 
@@ -190,7 +201,7 @@
                                 </filter-chip>
                             </div>
                             <br>
-                            <span class="note">(Showing {{ moveList.length }} Moves)</span>
+                            <p class="note">(Showing {{ moveList.length }} Moves)</p>
                         </form>
                         <div class="display-list">
                             <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">

@@ -152,9 +152,20 @@ form {
 
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     background-color: white;
     padding-bottom: 20px;
+}
+
+.note-toggle {
+    cursor: pointer;
+    width: fit-content;
+    transition: scale 0.2s ease;
+}
+
+.note-toggle:hover {
+    color: rgb(87, 182, 238);
+    scale: 1.1;
 }
 
 .form-row {
@@ -176,12 +187,16 @@ form {
     max-width: none;
 }
 
+.search-bar-wrapper {
+    margin: 10px 10px 0;
+    flex: 1 1 100%;
+}
+
 .search-bar {
     box-sizing: border-box;
-    width: calc(100% - 20px);
-    margin: 10px 10px 0;
+    width: 100%;
     padding: 5px;
-    flex: 1 1 100%;
+    text-align: center;
 }
 
 .form-option {
@@ -206,8 +221,8 @@ form {
     gap: 4px;
 }
 
-.form-controls input {
-    width: 60px;
+.range-input {
+    width: 50px;
     padding: 5px;
 }
 
@@ -284,9 +299,13 @@ form {
     .form-row {
         flex-wrap: nowrap;
     }
+    
+    .search-bar-wrapper {
+        flex: 1;
+    }
 
     .search-bar {
-        flex: 1;
+        text-align: left;
     }
 
     .form-row-stack > * {

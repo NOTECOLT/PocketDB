@@ -31,7 +31,9 @@ const SORT_OPTIONS = [
 new Vue({
     el: '#vue-app',
     data: {
-        // Sorting Controls for Moves
+        // Sorting & Filtering Controls for Moves
+        showMoveControls: window.matchMedia('(min-width: 768px)').matches, // automatically show for desktop, hide for mobile
+
         sortOptions: SORT_OPTIONS,
         selSortOption: 0,
         sortMovesAsc: false,
