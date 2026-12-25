@@ -43,6 +43,15 @@ new Vue({
         selCategoryFilter: "-1",
         appliedCategoryFilters: [],
 
+        minPowerFilter: null,
+        maxPowerFilter: null,
+
+        minPpFilter: null,
+        maxPpFilter: null,
+
+        minAccuracyFilter: null,
+        maxAccuracyFilter: null,
+
         // Loaded from the URL
         speciesId: -1,
         formId: -1,
@@ -225,6 +234,45 @@ new Vue({
                 moveList = moveList.filter(move => {
                     return this.appliedCategoryFilters.includes(move.category);
                 })      
+            }
+            
+            // Apply Power Filter
+            if (this.minPowerFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.power >= this.minPowerFilter;
+                });
+            }
+
+            if (this.maxPowerFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.power <= this.maxPowerFilter;
+                });
+            }
+
+            // Apply PP Filter
+            if (this.minPpFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.pp >= this.minPpFilter;
+                });
+            }
+
+            if (this.maxPpFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.pp <= this.maxPpFilter;
+                });
+            }
+
+            // Apply Accuracy Filter
+            if (this.minAccuracyFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.accuracy >= this.minAccuracyFilter;
+                });
+            }
+
+            if (this.maxAccuracyFilter != null) {
+                moveList = moveList.filter(move => {
+                    return move.accuracy <= this.maxAccuracyFilter;
+                });
             }
 
             // Sort Moves (Always sort last)

@@ -132,28 +132,13 @@ form {
     display: flex;
     flex-direction: row;
     align-items: flex-end;
+    margin: 5px 0;
 }
 
 .form-row > * {
     flex: 1;
     min-width: 0;
 }
-
-/* .form-option {
-    display: grid;
-    grid-template-columns: 1fr 2fr; 
-    align-items: center;
-    column-gap: 10px;
-}
-
-.form-option > :nth-child(1) {
-    justify-self: end;
-    text-align: right;
-}
-
-.form-option > :nth-child(2) {
-    justify-self: start;
-} */
 
 .search-bar {
     box-sizing: border-box;
@@ -211,6 +196,23 @@ form {
     scale: 1.1;
     cursor: pointer;
     background-color: rgb(172, 172, 172);
+}
+
+.range-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.range-inputs input {
+    width: 60px;
+    padding: 5px;
 }
 
 /* Tablet Width */

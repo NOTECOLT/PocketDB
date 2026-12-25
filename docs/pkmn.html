@@ -128,12 +128,39 @@
                             </div>
                             <div class="form-row">
                                 <div class="form-option">
-                                    <label for="sort-asc-cb">Sort Ascending:</label>
+                                    <label class="note" for="sort-asc-cb">Sort Ascending</label>
                                     <input name="sort-asc" id="sort-asc-cb" type="checkbox" v-model="sortMovesAsc"/>
                                 </div>
-                            </div>
-                            <div class="form-row">
 
+                                <!-- Power Filter -->
+                                <div class="range-filter">
+                                    <label class="note" for="min-power-filter">Filter Power</label>
+                                    <div class="range-inputs">
+                                        <input name="min-power" id="min-power-filter" type="number" v-model="minPowerFilter" min="0" step="1" placeholder="Min"/>
+                                        <span>-</span>
+                                        <input name="max-power" id="max-power-filter" type="number" v-model="maxPowerFilter" min="0" step="1" placeholder="Max"/>
+                                    </div>
+                                </div>
+
+                                <!-- PP Filter -->
+                                <div class="range-filter">
+                                    <label class="note" for="min-pp-filter">Filter PP</label>
+                                    <div class="range-inputs">
+                                        <input name="min-pp" id="min-pp-filter" type="number" v-model="minPpFilter" min="0" step="1" placeholder="Min"/>
+                                        <span>-</span>
+                                        <input name="max-pp" id="max-pp-filter" type="number" v-model="maxPpFilter" min="0" step="1" placeholder="Max"/>
+                                    </div>
+                                </div>
+
+                                <!-- Accuracy Filter -->
+                                <div class="range-filter">
+                                    <label class="note" for="min-accuracy-filter">Filter Accuracy</label>
+                                    <div class="range-inputs">
+                                        <input name="min-accuracy" id="min-accuracy-filter" type="number" v-model="minAccuracyFilter" min="0" step="1" placeholder="Min"/>
+                                        <span>-</span>
+                                        <input name="max-accuracy" id="max-accuracy-filter" type="number" v-model="maxAccuracyFilter"  min="0" step="1" placeholder="Max"/>
+                                    </div>
+                                </div>                         
                             </div>
 
                             Applied Filters:
