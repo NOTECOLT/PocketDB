@@ -11,6 +11,7 @@ import "./components/form/range-control.js";
 import "./components/form/toggle-control.js"
 import "./components/list/display-list.js";
 import "./components/list/move-item.js";
+import "./components/list/ability-item.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [

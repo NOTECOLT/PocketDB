@@ -90,13 +90,10 @@
                     <!-- Abilities -->
                     <div class="info-box">
                         <h2 class="header">Abilities</h2>
-                        <div class="display-list">
-                           <div class="info-box ability-wrapper fade-in-up" v-for="ability in currentForm.abilities" :key="ability.id">
-                                <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
-                                <div><p style="font-weight: light;">{{ ability.description }}</p></div>
-                            </div>                         
-                        </div>
-
+                        <display-list 
+                            :items="currentForm.abilities"
+                            item-component="ability-item">
+                        </display-list>
                     </div>
 
                     <!-- Moves -->
