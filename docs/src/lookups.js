@@ -13,7 +13,7 @@ export function getRegulationLabel(regulation_id) {
     return REGULATIONS[regulation_id].label; 
 }
 
-const TYPES = [
+export const TYPES = [
     {label: "Normal", bg: "#c1b8a9", color: "black", id: 0},        // 0
     {label: "Fire", bg:"#ef824fff", color: "white", id: 1},         // 1
     {label: "Fighting", bg:"#b42d1eff", color: "white", id: 2},     // 2

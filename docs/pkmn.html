@@ -111,20 +111,22 @@
 
                                     <input class="search-bar" type="search" id="search-moves-bar" name="search-moves" placeholder="Search Moves" v-model="searchMovesTerm"/>
                                 </div>
+                                <!-- Sort Order -->
+                                <toggle-control
+                                    label="Sort Order"
+                                    :toggle.sync="sortMovesAsc"
+                                    true-label="&uarr;"
+                                    false-label="&darr;">
+                                </toggle-control>
+
+                                <!-- Sort Moves -->
+                                <dropdown-control 
+                                    label="Sort Moves" 
+                                    :dropdown-options="sortOptions" 
+                                    :selected-option.sync="selSortOption">
+                                </dropdown-control>
+
                                 <template v-if="showMoveControls">
-                                    <!-- Sort Order -->
-                                    <sort-order-control
-                                        label="Sort Order"
-                                        :toggle.sync="sortMovesAsc">
-                                    </sort-order-control>
-
-                                    <!-- Sort Moves -->
-                                    <dropdown-control 
-                                        label="Sort Moves" 
-                                        :dropdown-options="sortOptions" 
-                                        :selected-option.sync="selSortOption">
-                                    </dropdown-control>
-
                                     <!-- Filter Types -->
                                     <filter-dropdown-control 
                                         label="Filter Types" 
@@ -164,25 +166,26 @@
                                         :max.sync="maxAccuracyFilter">
                                     </range-control>                     
                                 </div>
+                            
+
+
+                                <p>Applied Filters:</p>
+                                <div>
+                                    <p class="note" v-if="appliedTypeFilters.length == 0 && appliedCategoryFilters.length == 0">(No Applied Filters)</p>
+                                    <filter-chip 
+                                        v-for="typeFilter in appliedTypeFilters" 
+                                        :key="typeFilter" 
+                                        :label="getTypeObject(typeFilter).label"
+                                        v-on:click="removeTypeFilter(typeFilter)">
+                                    </filter-chip>
+                                    <filter-chip 
+                                        v-for="categoryFilter in appliedCategoryFilters" 
+                                        :key="categoryFilter" 
+                                        :label="getCategoryObject(categoryFilter).label"
+                                        v-on:click="removeCategoryFilter(categoryFilter)">
+                                    </filter-chip>
+                                </div>
                             </template>
-
-
-                            <p>Applied Filters:</p>
-                            <div>
-                                <p class="note" v-if="appliedTypeFilters.length == 0 && appliedCategoryFilters.length == 0">(No Applied Filters)</p>
-                                <filter-chip 
-                                    v-for="typeFilter in appliedTypeFilters" 
-                                    :key="typeFilter" 
-                                    :label="getTypeObject(typeFilter).label"
-                                    v-on:click="removeTypeFilter(typeFilter)">
-                                </filter-chip>
-                                <filter-chip 
-                                    v-for="categoryFilter in appliedCategoryFilters" 
-                                    :key="categoryFilter" 
-                                    :label="getCategoryObject(categoryFilter).label"
-                                    v-on:click="removeCategoryFilter(categoryFilter)">
-                                </filter-chip>
-                            </div>
                             <br>
                             <p class="note">(Showing {{ moveList.length }} Moves)</p>
                         </form>

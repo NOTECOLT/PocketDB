@@ -7,7 +7,7 @@ import "./components/filter-chip.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
 import "./components/form/range-control.js";
-import "./components/form/sort-order-control.js"
+import "./components/form/toggle-control.js"
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [

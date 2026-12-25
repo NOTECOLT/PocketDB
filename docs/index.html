@@ -10,14 +10,65 @@
     <body>
         <header></header>
 
-        <div id="vue-app">
+        <div id="vue-app" class="info-box">
             <!-- Control bar -->
             <form>
-                <label for="search-pkmn-bar">Search Pokemon:</label>
-                <input class="search-bar" type="search" id="search-pkmn-bar" name="search-pkmn" placeholder="Search Pokemon" v-model="searchPkmnTerm"/>
-                
-                <label for="show-alt-forms-cb">Show Alternate Forms:</label>
-                <input id="show-alt-forms-cb" type="checkbox" v-model="showAltForms"/>
+                <div class="form-row">
+                    <div class="search-bar-wrapper">
+                        <p class="note-toggle note" @click="showGridControls = !showGridControls">
+                            ({{ showGridControls ? 'Hide Filters' : 'Show Filters' }})
+                        </p>
+
+                        <input class="search-bar" type="search" id="search-pkmn-bar" name="search-pkmn" placeholder="Search Pokemon" v-model="searchPkmnTerm"/>
+                    </div>
+                    <template v-if="showGridControls">
+                        <!-- Show All Forms -->
+                        <toggle-control
+                            label="Show All Forms"
+                            :toggle.sync="showAltForms"
+                            true-label="Show"
+                            false-label="Hide">
+                        </toggle-control>
+
+                        <!-- Sort Order -->
+                        <toggle-control
+                            label="Sort Order"
+                            :toggle.sync="sortPkmnAsc"
+                            true-label="&uarr;"
+                            false-label="&darr;">
+                        </toggle-control>
+        
+                        <!-- Sort Moves -->
+                        <dropdown-control 
+                            label="Sort Pokemon" 
+                            :dropdown-options="sortOptions" 
+                            :selected-option.sync="selSortOption">
+                        </dropdown-control>
+
+                        <!-- Filter Types -->
+                        <filter-dropdown-control 
+                            label="Filter Types" 
+                            :dropdown-options="getAvailableTypeFilters" 
+                            :disabled="appliedTypeFilters.length >= 2"
+                            @add="addTypeFilter">
+                        </filter-dropdown-control>
+                    </template>
+                </div>
+
+                <template v-if="showGridControls">
+                    <p>Applied Filters:</p>
+                    <div>
+                        <p class="note" v-if="appliedTypeFilters.length == 0">(No Applied Filters)</p>
+                        <filter-chip 
+                            v-for="typeFilter in appliedTypeFilters" 
+                            :key="typeFilter" 
+                            :label="getTypeObject(typeFilter).label"
+                            v-on:click="removeTypeFilter(typeFilter)">
+                        </filter-chip>
+                    </div>
+                </template>
+                <br>
+                <p class="note">(Showing {{ pkmnList.length }} Pokemon)</p>
             </form>
 
             <div id="main-grid" class="display-grid">
