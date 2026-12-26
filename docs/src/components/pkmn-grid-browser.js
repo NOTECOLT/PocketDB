@@ -16,6 +16,24 @@ const SORT_OPTIONS = [
     {id: 1, label: "Name", sortingRule: (a,b) => {
         return -a.name.localeCompare(b.name);
     }},
+    {id: 2, label: "Base HP", sortingRule: (a,b) => {
+        return a.hp - b.hp;
+    }},
+    {id: 3, label: "Base Attack", sortingRule: (a,b) => {
+        return a.attack - b.attack;
+    }},
+    {id: 4, label: "Base Defense", sortingRule: (a,b) => {
+        return a.defense - b.defense;
+    }},
+    {id: 5, label: "Base Sp. Attack", sortingRule: (a,b) => {
+        return a.sp_attack - b.sp_attack;
+    }},
+    {id: 6, label: "Base Sp. Defense", sortingRule: (a,b) => {
+        return a.sp_defense - b.sp_defense;
+    }},
+    {id: 7, label: "Base Speed", sortingRule: (a,b) => {
+        return a.speed - b.speed;
+    }},
 ]
 
 Vue.component("pkmn-grid-browser", {
@@ -250,30 +268,30 @@ Vue.component("pkmn-grid-browser", {
 
                         <input class="search-bar" type="search" id="search-pkmn-bar" name="search-pkmn" placeholder="Search Pokemon" v-model="searchPkmnTerm"/>
                     </div>
+                    <!-- Show All Forms -->
+                    <toggle-control
+                        label="Show All Forms"
+                        :toggle.sync="showAltForms"
+                        true-label="Show"
+                        false-label="Hide">
+                    </toggle-control>
+
+                    <!-- Sort Order -->
+                    <toggle-control
+                        label="Sort Order"
+                        :toggle.sync="sortPkmnAsc"
+                        true-label="\u2191"
+                        false-label="\u2193">
+                    </toggle-control>
+
+                    <!-- Sort Moves -->
+                    <dropdown-control 
+                        label="Sort Pokemon" 
+                        :dropdown-options="sortOptions" 
+                        :selected-option.sync="selSortOption">
+                    </dropdown-control>
+
                     <template v-if="showGridControls">
-                        <!-- Show All Forms -->
-                        <toggle-control
-                            label="Show All Forms"
-                            :toggle.sync="showAltForms"
-                            true-label="Show"
-                            false-label="Hide">
-                        </toggle-control>
-
-                        <!-- Sort Order -->
-                        <toggle-control
-                            label="Sort Order"
-                            :toggle.sync="sortPkmnAsc"
-                            true-label="\u2191"
-                            false-label="\u2193">
-                        </toggle-control>
-
-                        <!-- Sort Moves -->
-                        <dropdown-control 
-                            label="Sort Pokemon" 
-                            :dropdown-options="sortOptions" 
-                            :selected-option.sync="selSortOption">
-                        </dropdown-control>
-
                         <div class="form-row-break"></div>
 
                         <!-- Filter Types -->
@@ -323,7 +341,7 @@ Vue.component("pkmn-grid-browser", {
                         </range-control>
 
                         <div class="form-row-break"></div>
-                        
+
                         <range-control
                             label="Filter Base Sp. Defense"
                             :min.sync="minSpDefFilter"
