@@ -60,10 +60,6 @@ footer p {
     margin: 0;
 }
 
-html {
-    overflow-x: clip;
-}
-
 body {
     margin: 20px 5px;
     font-family: 'Inter';

@@ -51,22 +51,30 @@ form {
     z-index: 2;
     background-color: white;
     padding-bottom: 10px;
+    border-image-source: conic-gradient(white 0 0);
+    border-image-slice: 0 fill;
+    border-image-width: 0;
+    border-image-outset: 0 100vmax;
 }
 
-form::before {
+form::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -100vw;
-    right: -100vw;
-    background-color: white;
-    z-index: -1;
-    transition: box-shadow 0.2s ease;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 8px;
+    border-image-source: linear-gradient(rgba(0, 0, 0, 0.15), transparent);
+    border-image-slice: 0 fill;
+    border-image-width: 0;
+    border-image-outset: 0 100vmax;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
 }
 
-form.is-stuck::before {
-    box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.2);
+form.is-stuck::after {
+    opacity: 1;
 }
 
 .note-toggle {
