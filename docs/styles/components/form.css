@@ -47,10 +47,26 @@ form {
     flex-direction: column;
 
     position: sticky;
-    top: 0;
+    top: -1px;
     z-index: 2;
     background-color: white;
     padding-bottom: 10px;
+}
+
+form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100vw;
+    right: -100vw;
+    background-color: white;
+    z-index: -1;
+    transition: box-shadow 0.2s ease;
+}
+
+form.is-stuck::before {
+    box-shadow: 0 6px 6px -6px rgba(0, 0, 0, 0.2);
 }
 
 .note-toggle {

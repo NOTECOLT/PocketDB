@@ -12,7 +12,7 @@ Vue.component("move-item", {
     template: /* html */` 
     <div class="info-box move-item fade-in-up" 
         @click="onMoveClick(item.id)" 
-        :class="{ 'ability-item-static': disabled }">
+        :class="{ 'move-item-static': disabled }">
         <div><p class="name">{{ item.name }}</p></div>
         <div class="move-stats">     
             <div><p style="text-align: center; margin: 5px 0;">

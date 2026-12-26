@@ -6,6 +6,7 @@ import "./form/dropdown-control.js";
 import "./form/filter-dropdown-control.js";
 import "./form/range-control.js";
 import "./form/toggle-control.js";
+import "../lib/stuck-directive.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -132,7 +133,7 @@ Vue.component("pkmn-grid-browser", {
     template: /* html*/`
         <div>
             <!-- Control bar -->
-            <form>
+            <form v-stuck>
                 <div class="form-row">
                     <div class="search-bar-wrapper">
                         <p class="note-toggle note" @click="showGridControls = !showGridControls">
