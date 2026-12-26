@@ -107,6 +107,11 @@ form.is-stuck::after {
     max-width: none;
 }
 
+.form-row-break {
+    flex: 0 0 100%;
+    height: 0;
+}
+
 .search-bar-wrapper {
     margin: 10px 10px 0;
     flex: 1 1 100%;
@@ -149,6 +154,10 @@ form.is-stuck::after {
 @media (min-width: 768px) {
     .form-row {
         flex-wrap: nowrap;
+    }
+
+    .form-row-break {
+        display: none;
     }
 
     .search-bar-wrapper {

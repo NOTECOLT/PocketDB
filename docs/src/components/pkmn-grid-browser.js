@@ -166,6 +166,8 @@ Vue.component("pkmn-grid-browser", {
                             :selected-option.sync="selSortOption">
                         </dropdown-control>
 
+                        <div class="form-row-break"></div>
+
                         <!-- Filter Types -->
                         <filter-dropdown-control 
                             label="Filter Types" 
