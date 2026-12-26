@@ -6,7 +6,7 @@ import "./form/dropdown-control.js";
 import "./form/filter-dropdown-control.js";
 import "./form/range-control.js";
 import "./form/toggle-control.js";
-import "../lib/stuck-directive.js";
+import "../directives/stuck-directive.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
