@@ -44,11 +44,5 @@ new Vue({
 
             this.isDoneLoading = true;  
         });
-    },
-    methods: {
-
-    },
-    computed: {
-
     }
 });

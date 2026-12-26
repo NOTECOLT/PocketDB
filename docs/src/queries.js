@@ -9,7 +9,8 @@
 export const FORM_FILTERS = {
     ALL: "all",
     SPECIES: "species",
-    MOVE: "move"
+    MOVE: "move",
+    ABILITY: "ability"
 };
 
 export const queryForms = (filter = FORM_FILTERS.ALL) => {
@@ -61,6 +62,13 @@ export const queryForms = (filter = FORM_FILTERS.ALL) => {
             FROM movesets ms
             WHERE ms.move_id = ?)
         `;
+    } else if (filter == FORM_FILTERS.ABILITY) {
+        query += `
+        WHERE f.id IN (
+            SELECT fa.form_id
+            FROM form_abilities fa
+            WHERE fa.ability_id = ?)
+        `;   
     }
 
     query += `
@@ -84,6 +92,17 @@ FROM
     moves m
 WHERE
     m.id=?;
+`;
+
+export const QUERY_ABILITY = `
+SELECT 
+    a.id,
+    a.name,
+    a.description
+FROM
+    abilities a
+WHERE
+    a.id=?;
 `;
 
 export const QUERY_MOVESET = `
