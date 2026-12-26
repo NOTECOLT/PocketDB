@@ -1,13 +1,18 @@
 import { getDatabase, query } from "./db.js";
-import { queryForms, QUERY_MOVESET } from "./queries.js";
+import { FORM_FILTERS, queryForms, QUERY_MOVESET } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
 import { cleanPokemonData } from "./utils.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
+import "./components/category-chip.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
 import "./components/form/range-control.js";
 import "./components/form/toggle-control.js"
+import "./components/list/display-list.js";
+import "./components/list/move-item.js";
+import "./components/list/ability-item.js";
+import "./lib/stuck-directive.js";
 
 // Each move sorting option also holds how each field should be sorted
 const SORT_OPTIONS = [
@@ -69,7 +74,7 @@ new Vue({
         type2: null,
         moveset: null,
 
-        isLoading: false,
+        isDoneLoading: false,
 
         // Move Controls Form (Search & Filter)
         searchMovesTerm: '',
@@ -82,13 +87,14 @@ new Vue({
         // if species is invalid
         if (this.speciesId == null) {
             window.location.href = './index.html';
+            return;
         }
 
         // Loads data
         let db = getDatabase();
         
         db.then(db => {
-            this.forms = query(db, queryForms(false), [this.speciesId]);
+            this.forms = query(db, queryForms(FORM_FILTERS.SPECIES), [this.speciesId]);
     
             this.forms.forEach(form => {
                 cleanPokemonData(form);
@@ -125,7 +131,7 @@ new Vue({
             // get list of unique types in movelist
             this.typeFilters = [...new Set(this.moveset.map(move => move.type))]
                 .map(type => getTypeObject(type));
-            this.isLoading = true;  
+            this.isDoneLoading = true;  
         });
     },
     methods: {

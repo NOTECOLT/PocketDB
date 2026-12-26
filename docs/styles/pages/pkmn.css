@@ -4,12 +4,6 @@
     }
 }
 
-.basic-data-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
 .alt-forms-container {
     display: flex;
     flex-wrap: wrap;
@@ -41,7 +35,7 @@
     background-color: rgb(223, 227, 235);
 }
 
-.sprite-container { 
+.sprite-container {
     background-color: rgb(223, 227, 235);
     padding: 10px;
     border-radius: 10px;
@@ -56,10 +50,6 @@
 
 .pkmn-image {
     width: 60vw;
-}
-
-.info-box {
-    padding: 5px;
 }
 
 /* Stat bar Display */
@@ -79,15 +69,10 @@
     text-align: right;
 }
 
-.name {
-    font-weight: bolder;
-    overflow-wrap: break-word;
-}
-
 .labelled-tags {
     display: flex;
     flex-direction: column;
-    align-items: center;  
+    align-items: center;
 }
 
 .regulation-list {
@@ -118,77 +103,14 @@
     animation: fillStat 0.8s ease-out forwards;
 }
 
-/* Ability Display */
-.ability-wrapper {
-    display: grid;
-    align-items: center;
-    grid-template-rows: auto auto;
-    background-color: rgb(223, 227, 235);
-    border-radius: 5px;
-    margin: 5px 0;
-    gap: 5px 5px;
-    padding: 10px 5px;
-}
-
-/* Move Display */
-.move-wrapper {
-    display: grid;
-    align-items: center;
-    grid-template-rows: auto min-content auto;
-    background-color: rgb(223, 227, 235);
-    border-radius: 5px;
-    margin: 5px 0;
-    gap: 5px 2px;
-    padding: 5px 5px;
-}
-
-.move-stats {
-    display: grid;
-    grid-template-columns: auto auto auto auto;
-    margin: 5px 0;
-    gap: 5px 5px;
-    align-items: center;
-}
-
 /* Tablet & Desktop Width */
 @media (min-width: 768px) {
-    .basic-data-container {
-        display: grid;
-        grid-template-columns: max-content auto;
-    }
-
     .pkmn-image {
         max-width: 200px;
     }
 
     .alt-forms-container {
         max-width: 270px;
-    }
-
-    .name {
-        text-align: center;
-    }
-
-    /* Ability display */
-    .ability-wrapper {
-        display: grid;
-        grid-template-columns: 15% auto;
-        gap: 2px 5px;
-    }
-
-    /* Move display */
-    .move-wrapper {
-        display: grid;
-        grid-template-columns: 12% min-content auto;
-        gap: 0 5px;
-    }
-
-    .move-stats {
-        display: grid;
-        grid-template-columns: 100px 70px 70px 70px;
-        margin: 5px 0;
-        gap: 5px 5px;
-        align-items: center;
     }
 
     /* Stat display */

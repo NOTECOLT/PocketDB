@@ -1,46 +1,19 @@
-export const QUERY_POKEMON = `
-SELECT 
-    f.id,
-    f.species_id,
-    f.name,
-    f.img_url
-FROM 
-    forms f
-ORDER BY
-    species_id;
-`;
+/* Query Forms */
 
+/**
+ * Used for queryForms function.
+ * ALL - Every form will be queried
+ * SPECIES - Forms will be queried by a single species id
+ * MOVE - Forms will be queried by move id
+ */
+export const FORM_FILTERS = {
+    ALL: "all",
+    SPECIES: "species",
+    MOVE: "move",
+    ABILITY: "ability"
+};
 
-export const QUERY_SPECIES = `
-SELECT 
-    s.id,
-    s.name
-FROM 
-    species s
-WHERE
-    id=?;
-`;
-
-export const QUERY_MOVESET = `
-SELECT 
-	ms.moveset_id,
-    m.id,
-    m.name,
-    m.type,
-    m.category,
-    m.pp,
-    m.power,
-    m.accuracy,
-    m.description
-FROM
-    movesets ms
-LEFT JOIN moves m
-    ON ms.move_id = m.id
-WHERE
-    ms.moveset_id=?;
-`;
-
-export const queryForms = (isQueryAll) => {
+export const queryForms = (filter = FORM_FILTERS.ALL) => {
     var query = `
     SELECT
         f.id,
@@ -78,11 +51,75 @@ export const queryForms = (isQueryAll) => {
     FROM forms f
     `;
 
-    if (!isQueryAll) {
-        query += " WHERE f.species_id=?"
+   if (filter == FORM_FILTERS.SPECIES) {
+        query += `
+        WHERE f.species_id = ?
+        `;
+    } else if (filter == FORM_FILTERS.MOVE) {
+        query += `
+        WHERE f.moveset_id IN (
+            SELECT ms.moveset_id
+            FROM movesets ms
+            WHERE ms.move_id = ?)
+        `;
+    } else if (filter == FORM_FILTERS.ABILITY) {
+        query += `
+        WHERE f.id IN (
+            SELECT fa.form_id
+            FROM form_abilities fa
+            WHERE fa.ability_id = ?)
+        `;   
     }
 
-    query += ";"
+    query += `
+        ORDER BY f.species_id, f.id;
+    `;
 
     return query;
 }
+
+export const QUERY_MOVE = `
+SELECT 
+    m.id,
+    m.name,
+    m.type,
+    m.category,
+    m.pp,
+    m.power,
+    m.accuracy,
+    m.description
+FROM
+    moves m
+WHERE
+    m.id=?;
+`;
+
+export const QUERY_ABILITY = `
+SELECT 
+    a.id,
+    a.name,
+    a.description
+FROM
+    abilities a
+WHERE
+    a.id=?;
+`;
+
+export const QUERY_MOVESET = `
+SELECT 
+	ms.moveset_id,
+    m.id,
+    m.name,
+    m.type,
+    m.category,
+    m.pp,
+    m.power,
+    m.accuracy,
+    m.description
+FROM
+    movesets ms
+LEFT JOIN moves m
+    ON ms.move_id = m.id
+WHERE
+    ms.moveset_id=?;
+`;

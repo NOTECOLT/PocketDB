@@ -1,0 +1,44 @@
+/* Chips */
+
+.regulation-chip, .type-chip, .category-chip, .filter-chip {
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 2px;
+    border-radius: 5px;
+    font-size: small;
+    text-align: center;
+    height: min-content;
+}
+
+.regulation-chip {
+    width: 30px;
+    color: white;
+    background-color: grey;
+}
+
+.type-chip {
+    width: 60px;
+}
+
+.category-chip {
+    width: 60px;
+    border: 1px solid black;
+}
+
+.filter-chip {
+    width: 65px;
+    color: white;
+    background-color: grey;
+
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+
+    transition: background-color 0.2s ease, scale 0.2s ease;
+}
+
+.filter-chip:hover {
+    scale: 1.1;
+    cursor: pointer;
+    background-color: rgb(172, 172, 172);
+}

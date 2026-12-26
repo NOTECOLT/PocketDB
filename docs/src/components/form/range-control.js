@@ -7,7 +7,7 @@ Vue.component("range-control", {
         "max"
     ],
     template: /* html */`
-    <div class="form-option form-option-center">
+    <div class="form-option">
         <span class="note">{{ label }}</span>
         <div class="form-controls">
             <input class="range-input" type="number" :value="min" @input="$emit('update:min', $event.target.value)" min="0" step="1" placeholder="Min"/>

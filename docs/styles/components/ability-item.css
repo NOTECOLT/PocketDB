@@ -1,0 +1,28 @@
+/* Ability Display */
+.ability-item {
+    display: grid;
+    align-items: center;
+    grid-template-rows: auto auto;
+    background-color: rgb(223, 227, 235);
+    border-radius: 5px;
+    margin: 5px 0;
+    gap: 5px 5px;
+    padding: 10px 5px;
+
+    transition: background-color 0.2s ease;
+    transition: transform 0.2s ease;
+}
+
+.ability-item:not(.ability-item-static):hover {
+    background-color: rgb(200, 205, 216);
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+@media (min-width: 768px) {
+    .ability-item {
+        display: grid;
+        grid-template-columns: 15% auto;
+        gap: 2px 5px;
+    }
+}

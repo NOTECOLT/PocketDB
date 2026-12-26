@@ -5,14 +5,19 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>PocketDB</title>
         <link rel="stylesheet" href="./styles/global.css">
-        <link rel="stylesheet" href="./styles/pkmn.css">
+        <link rel="stylesheet" href="./styles/components/chips.css">
+        <link rel="stylesheet" href="./styles/components/form.css">
+        <link rel="stylesheet" href="./styles/components/display-list.css">
+        <link rel="stylesheet" href="./styles/components/ability-item.css">
+        <link rel="stylesheet" href="./styles/components/move-item.css">
+        <link rel="stylesheet" href="./styles/pages/pkmn.css">
     </head>
     <body>
         <header></header>
 
         <div id="vue-app" v-cloak>
-            <div v-if="currentForm">
-                <div class="basic-data-container">
+            <div v-if="isDoneLoading">
+                <div class="pkmn-basic-data-container">
 
                     <!-- Image Display -->
                     <div class="images-container">
@@ -90,19 +95,16 @@
                     <!-- Abilities -->
                     <div class="info-box">
                         <h2 class="header">Abilities</h2>
-                        <div class="display-list">
-                           <div class="info-box ability-wrapper fade-in-up" v-for="ability in currentForm.abilities" :key="ability.id">
-                                <div><p class="name">{{ ability.name }} <span v-if="ability.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
-                                <div><p style="font-weight: light;">{{ ability.description }}</p></div>
-                            </div>                         
-                        </div>
-
+                        <display-list 
+                            :items="currentForm.abilities"
+                            item-component="ability-item">
+                        </display-list>
                     </div>
 
                     <!-- Moves -->
                     <div class="info-box">
                         <h2 class="header">Moves</h2>
-                        <form>
+                        <form v-stuck>
                             <div class="form-row">
                                 <div class="search-bar-wrapper">
                                     <p class="note-toggle note" @click="showMoveControls = !showMoveControls">
@@ -127,6 +129,8 @@
                                 </dropdown-control>
 
                                 <template v-if="showMoveControls">
+                                    <div class="form-row-break"></div>
+
                                     <!-- Filter Types -->
                                     <filter-dropdown-control 
                                         label="Filter Types" 
@@ -189,38 +193,10 @@
                             <br>
                             <p class="note">(Showing {{ moveList.length }} Moves)</p>
                         </form>
-                        <div class="display-list">
-                            <div class="info-box move-wrapper fade-in-up" v-for="move in moveList" :key="move.id">
-                                <div><p class="name">{{ move.name }}</p></div>
-                                <div class="move-stats">     
-                                    <div><p style="text-align: center; margin: 5px 0;">
-                                        <type-chip :type="move.type"></type-chip></p>
-                                        <p style="text-align: center; margin: 5px 0;"><span class="category-chip" 
-                                                :style="{ color: getCategoryObject(move.category).color, backgroundColor: getCategoryObject(move.category).bg }">
-                                        {{ getCategoryObject(move.category).label }}</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="note">Power</p>
-                                        <p v-if="move.power">
-                                            {{ move.power }}
-                                        </p>
-                                        <p v-else>&mdash;</p>
-                                    </div>
-                                    <div>
-                                        <p>{{ move.pp }} <span class="note">PP</span></p>
-                                    </div>
-                                    <div>
-                                        <p class="note">Accuracy</p>
-                                        <p v-if="move.accuracy">
-                                            {{ move.accuracy }}%
-                                        </p>
-                                        <p v-else>&mdash;</p>                    
-                                    </div>
-                                </div>
-                                <div><p style="font-weight: light;">{{ move.description }}</p></div>
-                            </div>
-                        </div>
-
+                        <display-list 
+                            :items="moveList"
+                            item-component="move-item">
+                        </display-list>
                     </div>
                 </div>
             </div>
