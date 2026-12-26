@@ -8,7 +8,7 @@ Vue.component("toggle-control", {
         "falseLabel"
     ],
     template: /* html */`
-    <div class="form-option form-option-center form-option-fit">
+    <div class="form-option form-option-fit">
         <span class="note">{{ label }}</span>
         <div class="form-controls">
             <button type="button" @click="$emit('update:toggle', true)" :disabled="toggle">{{ trueLabel }} </button>
