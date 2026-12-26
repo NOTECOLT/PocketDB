@@ -1,9 +1,18 @@
 Vue.component("move-item", {
     props: [
-        "item"
+        "item",
+        "disabled"
     ],
+    methods: {
+        onMoveClick(move_id) {
+            if (this.disabled) return;
+            window.location.href = `./move.html?move_id=${move_id}`;
+        }
+    },
     template: /* html */` 
-    <div class="info-box move-wrapper fade-in-up">
+    <div class="info-box move-item fade-in-up" 
+        @click="onMoveClick(item.id)" 
+        :class="{ 'move-item-static': disabled }">
         <div><p class="name">{{ item.name }}</p></div>
         <div class="move-stats">     
             <div><p style="text-align: center; margin: 5px 0;">

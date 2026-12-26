@@ -1,5 +1,5 @@
 /* Move Display */
-.move-wrapper {
+.move-item {
     display: grid;
     align-items: center;
     grid-template-rows: auto min-content auto;
@@ -13,7 +13,7 @@
     transition: transform 0.2s ease;
 }
 
-.move-wrapper:hover {
+.move-item:not(.move-item-static):hover {
     background-color: rgb(200, 205, 216);
     transform: scale(1.05);
     cursor: pointer;
@@ -28,7 +28,7 @@
 }
 
 @media (min-width: 768px) {
-    .move-wrapper {
+    .move-item {
         display: grid;
         grid-template-columns: 12% min-content auto;
         gap: 0 5px;

@@ -3,7 +3,7 @@ Vue.component("ability-item", {
         "item"
     ],
     template: /* html */` 
-    <div class="info-box ability-wrapper fade-in-up">
+    <div class="info-box ability-item fade-in-up">
         <div><p class="name">{{ item.name }} <span v-if="item.is_hidden" class="note"><br>(Hidden Ability)</span></p></div>
         <div><p style="font-weight: light;">{{ item.description }}</p></div>
     </div>    

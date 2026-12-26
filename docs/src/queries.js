@@ -10,17 +10,6 @@ ORDER BY
     species_id;
 `;
 
-
-export const QUERY_SPECIES = `
-SELECT 
-    s.id,
-    s.name
-FROM 
-    species s
-WHERE
-    id=?;
-`;
-
 export const QUERY_MOVESET = `
 SELECT 
 	ms.moveset_id,
@@ -86,3 +75,19 @@ export const queryForms = (isQueryAll) => {
 
     return query;
 }
+
+export const QUERY_MOVE = `
+SELECT 
+    m.id,
+    m.name,
+    m.type,
+    m.category,
+    m.pp,
+    m.power,
+    m.accuracy,
+    m.description
+FROM
+    moves m
+WHERE
+    m.id=?;
+`;

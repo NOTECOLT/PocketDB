@@ -73,7 +73,7 @@ new Vue({
         type2: null,
         moveset: null,
 
-        isLoading: false,
+        isDoneLoading: false,
 
         // Move Controls Form (Search & Filter)
         searchMovesTerm: '',
@@ -86,6 +86,7 @@ new Vue({
         // if species is invalid
         if (this.speciesId == null) {
             window.location.href = './index.html';
+            return;
         }
 
         // Loads data
@@ -129,7 +130,7 @@ new Vue({
             // get list of unique types in movelist
             this.typeFilters = [...new Set(this.moveset.map(move => move.type))]
                 .map(type => getTypeObject(type));
-            this.isLoading = true;  
+            this.isDoneLoading = true;  
         });
     },
     methods: {

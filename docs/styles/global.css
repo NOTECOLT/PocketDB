@@ -96,7 +96,7 @@ h1, h2, p {
     justify-content: center;
 }
 
-.basic-data-container {
+.pkmn-basic-data-container {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
@@ -140,7 +140,7 @@ h1, h2, p {
         align-items: last baseline;
     }
 
-    .basic-data-container {
+    .pkmn-basic-data-container {
         display: grid;
         grid-template-columns: max-content auto;
     }

@@ -1,5 +1,5 @@
 /* Ability Display */
-.ability-wrapper {
+.ability-item {
     display: grid;
     align-items: center;
     grid-template-rows: auto auto;
@@ -11,7 +11,7 @@
 }
 
 @media (min-width: 768px) {
-    .ability-wrapper {
+    .ability-item {
         display: grid;
         grid-template-columns: 15% auto;
         gap: 2px 5px;

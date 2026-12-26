@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PocketDB</title>
+        <link rel="stylesheet" href="./styles/global.css">
+        <link rel="stylesheet" href="./styles/components/chips.css">
+        <link rel="stylesheet" href="./styles/components/move-item.css">
+    </head>
+    <body>
+        <header></header>
+
+        <div id="vue-app" v-cloak>
+            <div v-if="isDoneLoading">                
+                <!-- Basic Data -->
+                <div>
+                    <!-- Nameplate -->
+                    <div class="info-box">
+                        <move-item :item="move" :disabled="true">
+                        </move-item>
+                    </div>
+                </div>
+
+     
+
+            </div>
+        </div>
+        
+        <footer></footer>
+
+        <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js"></script>
+        <script src="src/templates.js"></script>
+        <script type="module" src="src/move.js"></script>
+    </body>
+</html>
