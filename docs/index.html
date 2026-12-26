@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="./styles/global.css">
         <link rel="stylesheet" href="./styles/components/chips.css">
         <link rel="stylesheet" href="./styles/components/form.css">
-        <link rel="stylesheet" href="./styles/pages/grid.css">
+        <link rel="stylesheet" href="./styles/components/display-grid.css">
     </head>
     <body>
         <header></header>
@@ -86,17 +86,9 @@
                 <p class="note">(Showing {{ pkmnList.length }} Pokemon)</p>
             </form>
 
-            <div id="main-grid" class="display-grid">
-                <div v-for="pkmn in pkmnList" :key="pkmn.set_id_number">
-                    <div class="grid-cell-wrapper">
-                        <div class="grid-pkmn-box">
-                            <span class="dex-number">#{{ pkmn.species_id }}</span>
-                            <img class="grid-pkmn-img" :src="pkmn.img_url" v-on:click="onPkmnClick(pkmn.species_id, pkmn.id)">
-                        </div>
-                        <span class="note">{{pkmn.name}}</span>
-                    </div>
-                </div>
-            </div>
+            <display-grid
+                :pkmns="pkmnList">
+            </display-grid>
         </div>
         
         <footer></footer>

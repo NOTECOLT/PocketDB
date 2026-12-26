@@ -4,6 +4,7 @@ import { cleanPokemonData } from "./utils.js";
 import { getTypeObject, getRegulationLabel, TYPES, REGULATIONS } from "./lookups.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
+import "./components/display-grid.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
 import "./components/form/range-control.js";
@@ -50,9 +51,6 @@ new Vue({
         });
     },
     methods: {
-        onPkmnClick(species_id, form_id) {
-            window.location.href = `./pkmn.html?species_id=${species_id}&form_id=${form_id}`;
-        },
         /**
          * Wrapper method for getTypeObject to be used in html
          * @param {int} type_id 
