@@ -1,35 +1,18 @@
-export const QUERY_POKEMON = `
-SELECT 
-    f.id,
-    f.species_id,
-    f.name,
-    f.img_url
-FROM 
-    forms f
-ORDER BY
-    species_id;
-`;
+/* Query Forms */
 
-export const QUERY_MOVESET = `
-SELECT 
-	ms.moveset_id,
-    m.id,
-    m.name,
-    m.type,
-    m.category,
-    m.pp,
-    m.power,
-    m.accuracy,
-    m.description
-FROM
-    movesets ms
-LEFT JOIN moves m
-    ON ms.move_id = m.id
-WHERE
-    ms.moveset_id=?;
-`;
+/**
+ * Used for queryForms function.
+ * ALL - Every form will be queried
+ * SPECIES - Forms will be queried by a single species id
+ * MOVE - Forms will be queried by move id
+ */
+export const FORM_FILTERS = {
+    ALL: "all",
+    SPECIES: "species",
+    MOVE: "move"
+};
 
-export const queryForms = (isQueryAll) => {
+export const queryForms = (filter = FORM_FILTERS.ALL) => {
     var query = `
     SELECT
         f.id,
@@ -67,11 +50,22 @@ export const queryForms = (isQueryAll) => {
     FROM forms f
     `;
 
-    if (!isQueryAll) {
-        query += " WHERE f.species_id=?"
+   if (filter == FORM_FILTERS.SPECIES) {
+        query += `
+        WHERE f.species_id = ?
+        `;
+    } else if (filter == FORM_FILTERS.MOVE) {
+        query += `
+        WHERE f.moveset_id IN (
+            SELECT ms.moveset_id
+            FROM movesets ms
+            WHERE ms.move_id = ?)
+        `;
     }
 
-    query += ";"
+    query += `
+        ORDER BY f.species_id, f.id;
+    `;
 
     return query;
 }
@@ -90,4 +84,23 @@ FROM
     moves m
 WHERE
     m.id=?;
+`;
+
+export const QUERY_MOVESET = `
+SELECT 
+	ms.moveset_id,
+    m.id,
+    m.name,
+    m.type,
+    m.category,
+    m.pp,
+    m.power,
+    m.accuracy,
+    m.description
+FROM
+    movesets ms
+LEFT JOIN moves m
+    ON ms.move_id = m.id
+WHERE
+    ms.moveset_id=?;
 `;

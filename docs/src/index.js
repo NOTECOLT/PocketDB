@@ -41,13 +41,11 @@ new Vue({
         let db = getDatabase();
         db.then(db => {
             // load all pokemon
-            this.pkmn = query(db, queryForms(true));
+            this.pkmn = query(db, queryForms());
             
             this.pkmn.forEach(pkmn => {
                 cleanPokemonData(pkmn);
             });
-            
-            console.log(`Loaded ${this.pkmn.length} pokemon.`);
         });
     },
     methods: {

@@ -33,6 +33,7 @@ export function query(db, query, params = []) {
             rows.push(stmt.getAsObject());
         }
 
+        console.log(`Loaded ${rows.length} rows.`);
         return rows;
     } finally {
         stmt.free();

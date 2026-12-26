@@ -1,5 +1,5 @@
 import { getDatabase, query } from "./db.js";
-import { queryForms, QUERY_MOVESET } from "./queries.js";
+import { FORM_FILTERS, queryForms, QUERY_MOVESET } from "./queries.js";
 import { getTypeObject, getCategoryObject, getRegulationLabel, MOVE_CATEGORIES } from "./lookups.js";
 import { cleanPokemonData } from "./utils.js";
 import "./components/type-chip.js";
@@ -93,7 +93,7 @@ new Vue({
         let db = getDatabase();
         
         db.then(db => {
-            this.forms = query(db, queryForms(false), [this.speciesId]);
+            this.forms = query(db, queryForms(FORM_FILTERS.SPECIES), [this.speciesId]);
     
             this.forms.forEach(form => {
                 cleanPokemonData(form);
