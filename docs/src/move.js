@@ -1,11 +1,10 @@
 import { getDatabase, query } from "./db.js";
 import { QUERY_MOVE, FORM_FILTERS, queryForms } from "./queries.js";
-import { getTypeObject } from "./lookups.js";
 import { cleanPokemonData } from "./utils.js";
 import "./components/type-chip.js";
 import "./components/filter-chip.js";
 import "./components/category-chip.js";
-import "./components/display-grid.js";
+import "./components/pkmn-grid-browser.js";
 import "./components/form/dropdown-control.js";
 import "./components/form/filter-dropdown-control.js";
 import "./components/form/range-control.js";
@@ -18,7 +17,7 @@ new Vue({
         // Loaded from the URL
         moveId: -1,
         move: null,
-        pkmnList: [],
+        pkmn: [],
 
         isDoneLoading: false,
     },
@@ -37,9 +36,9 @@ new Vue({
         
         db.then(db => {
             this.move = query(db, QUERY_MOVE, [this.moveId])[0];
-            this.pkmnList = query(db, queryForms(FORM_FILTERS.MOVE), [this.moveId]);
+            this.pkmn = query(db, queryForms(FORM_FILTERS.MOVE), [this.moveId]);
 
-            this.pkmnList.forEach(form => {
+            this.pkmn.forEach(form => {
                 cleanPokemonData(form);
             });
 
