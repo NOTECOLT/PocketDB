@@ -38,6 +38,24 @@ Vue.component("pkmn-grid-browser", {
             appliedRegulationFilters: [],
 
             showAltForms: true,
+
+            minHpFilter: null,
+            maxHpFilter: null,
+
+            minAtkFilter: null,
+            maxAtkFilter: null,
+
+            minDefFilter: null,
+            maxDefFilter: null,
+
+            minSpAtkFilter: null,
+            maxSpAtkFilter: null,
+
+            minSpDefFilter: null,
+            maxSpDefFilter: null,
+
+            minSpdFilter: null,
+            maxSpdFilter: null,
         }
     },
     methods: {
@@ -123,6 +141,96 @@ Vue.component("pkmn-grid-browser", {
                 });
             }
 
+            // Apply HP Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minHpFilter != null && this.minHpFilter != "") {
+                    min = this.minHpFilter;
+                }
+
+                var max = 1000;
+                if (this.maxHpFilter != null && this.maxHpFilter != "") {
+                    max = this.maxHpFilter;
+                }
+
+                return pkmn.hp >= min && pkmn.hp <= max;
+            });
+
+            // Apply Attack Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minAtkFilter != null && this.minAtkFilter != "") {
+                    min = this.minAtkFilter;
+                }
+
+                var max = 1000;
+                if (this.maxAtkFilter != null && this.maxAtkFilter != "") {
+                    max = this.maxAtkFilter;
+                }
+
+                return pkmn.attack >= min && pkmn.attack <= max;
+            });
+
+            // Apply Defense Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minDefFilter != null && this.minDefFilter != "") {
+                    min = this.minDefFilter;
+                }
+
+                var max = 1000;
+                if (this.maxDefFilter != null && this.maxDefFilter != "") {
+                    max = this.maxDefFilter;
+                }
+
+                return pkmn.defense >= min && pkmn.defense <= max;
+            });
+
+            // Apply Sp. Attack Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minSpAtkFilter != null && this.minSpAtkFilter != "") {
+                    min = this.minSpAtkFilter;
+                }
+
+                var max = 1000;
+                if (this.maxSpAtkFilter != null && this.maxSpAtkFilter != "") {
+                    max = this.maxSpAtkFilter;
+                }
+
+                return pkmn.sp_attack >= min && pkmn.sp_attack <= max;
+            });
+
+            // Apply Sp. Defense Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minSpDefFilter != null && this.minSpDefFilter != "") {
+                    min = this.minSpDefFilter;
+                }
+
+                var max = 1000;
+                if (this.maxSpDefFilter != null && this.maxSpDefFilter != "") {
+                    max = this.maxSpDefFilter;
+                }
+
+                return pkmn.sp_defense >= min && pkmn.sp_defense <= max;
+            });
+
+            // Apply Speed Filter
+            filteredPkmnList = filteredPkmnList.filter(pkmn => {
+                var min = 0;
+                if (this.minSpdFilter != null && this.minSpdFilter != "") {
+                    min = this.minSpdFilter;
+                }
+
+                var max = 1000;
+                if (this.maxSpdFilter != null && this.maxSpdFilter != "") {
+                    max = this.maxSpdFilter;
+                }
+
+                return pkmn.speed >= min && pkmn.speed <= max;
+            });
+
             // Sort Pokemon (Always sort last)
             filteredPkmnList = (this.sortPkmnAsc) ? filteredPkmnList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(a,b))
                 : filteredPkmnList.sort((a,b) => SORT_OPTIONS[this.selSortOption].sortingRule(b,a));
@@ -182,6 +290,51 @@ Vue.component("pkmn-grid-browser", {
                             :dropdown-options="getAvailableRegulationFilters" 
                             @add="addRegulationFilter">
                         </filter-dropdown-control>
+                    </template>
+                </div>
+
+                <div class="form-row">
+                    <!-- Stat Filters -->
+                    <template v-if="showGridControls">
+                        <range-control
+                            label="Filter Base HP"
+                            :min.sync="minHpFilter"
+                            :max.sync="maxHpFilter">
+                        </range-control>
+
+                        <range-control
+                            label="Filter Base Attack"
+                            :min.sync="minAtkFilter"
+                            :max.sync="maxAtkFilter">
+                        </range-control>
+
+                        <div class="form-row-break"></div>
+
+                        <range-control
+                            label="Filter Base Defense"
+                            :min.sync="minDefFilter"
+                            :max.sync="maxDefFilter">
+                        </range-control>
+
+                        <range-control
+                            label="Filter Base Sp. Attack"
+                            :min.sync="minSpAtkFilter"
+                            :max.sync="maxSpAtkFilter">
+                        </range-control>
+
+                        <div class="form-row-break"></div>
+                        
+                        <range-control
+                            label="Filter Base Sp. Defense"
+                            :min.sync="minSpDefFilter"
+                            :max.sync="maxSpDefFilter">
+                        </range-control>
+
+                        <range-control
+                            label="Filter Base Speed"
+                            :min.sync="minSpdFilter"
+                            :max.sync="maxSpdFilter">
+                        </range-control>
                     </template>
                 </div>
 
